@@ -1,5 +1,7 @@
 # A conjugacy-circle estimate on SU(2), and strong Banach property (T) for real higher rank groups of type B2 and BC2
 
+Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon. Paper proof, not machine-checked (preprint, not yet peer reviewed).
+
 **The claim, exactly.** Every connected simple real Lie group of real rank at least 2 has strong Banach property (T) with respect
 to every class of complex Banach spaces of uniformly nontrivial Rademacher type, and so does every lattice in such a group
 (Theorem B). Our new part is one estimate on the compact group SU(2) (Theorem A below). It gives the groups whose restricted root
@@ -20,7 +22,7 @@ The group theorem does NOT rest on Yao's Theorem 5.4 or on anything else in his 
 of his Theorem 5.4. The latitude estimate (at base point 0, with some exponent) and strong Banach property (T) for SL_3(R) are
 due to Yao.
 
-**Status.** Paper proof. Not machine-checked. No professional mathematician has refereed this manuscript.
+**Status.** Paper proof. Not machine-checked. Preprint, not yet peer reviewed.
 
 Rating on the scale of this project: 7 out of 10 (8 would be a major breakthrough, 6 a meaningful advance in a specialized
 field). The method and the case of SL_3(R) are Yao's; our steps are the estimate for the remaining groups and a short proof of
@@ -137,6 +139,5 @@ All work is of 25 November 2026 (UTC). Details and file checksums: `CHECKS.md`.
 
 ## Credit
 
-Research driven, orchestrated and reviewed by Jack Ryan. Claude (by Anthropic), GPT-6.2 Astra and GPT-6.2 Sol (by OpenAI) and
-Gemini 4 Neon (by Google) collaborated in finding and writing the proofs. Formalized in Lean 4: no statement of this work is
+Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon. Formalized in Lean 4: no statement of this work is
 formalized; every proof is a paper proof.
