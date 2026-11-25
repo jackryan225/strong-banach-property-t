@@ -1,0 +1,6 @@
+.DS_Store
+NOTES.md
+prompts/
+*.aux
+*.log
+*.out

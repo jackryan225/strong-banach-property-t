@@ -1,0 +1,1751 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cls}{\mathcal C_{p,M}}
+\newcommand{\Dcl}{\mathcal D}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Id}{\mathrm{Id}}
+
+\title[Strong Banach property (T) for real groups of type $B_2$ and $BC_2$]{A conjugacy-circle estimate on $\SU(2)$ and strong Banach property $(T)$ for real higher rank groups of type $B_2$ and $BC_2$}
+\date{Version of 25 November 2026. Paper proof: not refereed, not machine-checked.}
+
+\begin{document}
+
+\begin{abstract}
+\textbf{What the group theorem rests on.} Apart from refereed results that
+are cited (listed in Section~\ref{sec:inputs}), the group theorem below rests
+on two inputs: Section~3 of the preprint of J.~Yao, arXiv:2611.30842 (23
+November 2026; not refereed), namely his Corollary~3.6 (Bourgain's finite
+Fourier estimate in Yao's form), together with his Lemma~2.3 from Section~2,
+which the readers of this manuscript re-derived line by line; and the
+criterion of de la Salle, Acta Math.\ 223 (2019), Theorems~1.5 and~5.11,
+including its Section~3.3, where the case of $\Sp_4(\R)$ and of its universal
+cover is a sketch whose details are left to the reader. It no longer rests on
+Yao's Theorem~5.4 (the latitude estimate on $S^2$): we prove that estimate
+again here (Theorem~\ref{thm:C}), by a short argument from the same parts of
+the preprint. That estimate (at the base point $0$, with some exponent) and
+strong Banach property $(T)$ for $\SL_3(\R)$ are due to Yao.
+
+\textbf{Main theorem.} Let $G$ be a connected simple real Lie group of real
+rank at least two (its center may be infinite), and let $\Gamma$ be a lattice
+in $G$. Then $G$ and $\Gamma$ have strong Banach property $(T)$ with respect
+to every class of complex Banach spaces of uniformly nontrivial Rademacher
+type.
+
+\textbf{Our new part} is a uniform estimate for the conjugacy-circle
+averaging operators $S_\theta$ on $\SU(2)$ acting on $L^2(\SU(2);E)$
+(Theorem~\ref{thm:A} and Corollary~\ref{cor:holder}). It supplies the
+groups whose restricted root system is of type $B_2$ or $BC_2$, for example
+$\Sp_4(\R)$, its universal cover, $\SO_0(2,n)$ for $n\ge3$, and their
+lattices such as $\Sp_4(\Z)$. These are exactly the connected real Lie groups
+with simple Lie algebra of real rank at least two to which the latitude
+estimate and de la Salle's criterion do not apply directly. A second new
+part is the short proof of the latitude estimate (Theorem~\ref{thm:C}), so
+that the whole real case follows from one method. We do not claim the
+fixed-point conjecture of Bader, Furman, Gelander and Monod: de Laat and de
+la Salle settled it in 2023.
+
+\textbf{No professional mathematician has refereed this manuscript.}
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Credit.} Research driven, orchestrated and reviewed by
+Jack Ryan. Claude (by Anthropic), GPT-6.2 Astra and GPT-6.2 Sol (by OpenAI)
+and Gemini 4 Neon (by Google) collaborated in finding and writing the
+proofs. Formalized in Lean 4: no statement of this manuscript has been
+formalized; every proof here is a paper proof. Section~\ref{sec:record}
+says which model did what and which checks were made.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting}
+For $1\le p\le2$ and a complex Banach space $E$, let $T_p(E)$ be the least
+constant $T$ such that
+\begin{equation}\label{eq:type}
+\Bigl(\mathbb E\Bigl\|\sum_{j=1}^n\varepsilon_jx_j\Bigr\|^2\Bigr)^{1/2}
+\le T\Bigl(\sum_{j=1}^n\norm{x_j}^p\Bigr)^{1/p}
+\end{equation}
+for all finite families $x_1,\dots,x_n\in E$, where $\varepsilon_j$ are
+independent random signs (this is \cite[Definition~2.1]{Yao}). For
+$1<p\le2$ and $1\le M<\infty$ let
+\[
+\cls=\{E\ \text{complex Banach space}:\ T_p(E)\le M\}.
+\]
+A class $\mathcal E$ of complex Banach spaces has \emph{uniformly
+nontrivial type} (``type $>1$'' in \cite{Yao}) if $\mathcal E\subseteq\cls$
+for some $1<p\le2$ and $M<\infty$.
+
+On $\SU(2)$ we use the probability Haar measure. The left regular
+representation is given by $(\lambda(g)f)(x)=f(g^{-1}x)$. Each $\lambda(g)$ is
+an isometry of the Bochner space $L^2(\SU(2);E)$; here $\lambda(g)$ stands
+for $\lambda(g)\otimes\Id_E$. Put
+\[
+d_\alpha=\begin{pmatrix}e^{i\alpha}&0\\0&e^{-i\alpha}\end{pmatrix},\qquad
+u_\theta=\frac1{\sqrt2}\begin{pmatrix}e^{i\theta}&-1\\1&e^{-i\theta}\end{pmatrix},\qquad
+S_\theta=\frac1{2\pi}\int_0^{2\pi}\lambda(d_\alpha u_\theta d_{-\alpha})\,d\alpha .
+\]
+Thus $S_0$ averages $\lambda(g)$ over the ``conjugacy circle''
+$\{g\in\SU(2):g_{11}=2^{-1/2}\}$. A direct computation shows
+$(d_\alpha u_\theta d_{-\alpha})^{-1}
+=2^{-1/2}\bigl(\begin{smallmatrix}e^{-i\theta}&-e^{i\varphi}\\
+e^{-i\varphi}&e^{i\theta}\end{smallmatrix}\bigr)$ with $\varphi=2\alpha+\pi$,
+so $S_\theta$ is exactly the operator $S_\theta$ of de la
+Salle~\cite[Introduction, before Theorem~1.5]{dlS19}, and it is the
+operator of de Laat and de la Salle~\cite[Section~3]{dLdlS15}.
+
+The map $\theta\mapsto\lambda(d_\theta)$ is a $2\pi$-periodic isometric
+representation of the circle $\T=\R/2\pi\Z$. For $m\in\Z$ put
+$\Pi_m=\frac1{2\pi}\int_0^{2\pi}e^{-im\theta}\lambda(d_\theta)\,d\theta$.
+For $\psi\in C_c^\infty(\R\setminus\{0\})$ and $R\ge1$ let
+\[
+P_R=\sum_{m\in\Z}\psi(m/R)\,\Pi_m=\int_\T k_R(\theta)\lambda(d_\theta)\,d\theta,
+\qquad k_R(\theta)=\frac1{2\pi}\sum_m\psi(m/R)e^{-im\theta}.
+\]
+Since $k_R$ is the periodization of a dilate of a Schwartz function,
+$\sup_{R\ge1}\norm{k_R}_{L^1(\T)}<\infty$, so $P_R$ is bounded on
+$L^2(\SU(2);E)$ uniformly in $R$ and $E$. Since $S_0$ commutes with every
+$\lambda(d_\theta)$, $P_R$ commutes with $S_0$.
+
+\subsection{Results}
+
+\begin{maintheorem}[the $\SU(2)$ estimate]\label{thm:A}
+Let $1<p\le2$, $1\le M<\infty$ and $\psi\in C_c^\infty(\R\setminus\{0\})$.
+Let $A,q$ be the constants of Yao's Corollary~3.6 \cite{Yao} for the class
+$\cls$ (recalled in Lemma~\ref{lem:yao}), put
+$\varepsilon=\log(1/q)/\log A$ and
+\[
+\eta=\tfrac18\min\{1,\varepsilon\}.
+\]
+There is $C<\infty$, depending only on $p,M,\psi$, such that for every
+$E\in\cls$ and every $R\ge1$,
+\[
+\norm{P_RS_0}_{L^2(\SU(2);E)\to L^2(\SU(2);E)}\le C\,R^{-\eta}.
+\]
+\end{maintheorem}
+
+\begin{corollary}[H\"older form]\label{cor:holder}
+For $1<p\le2$ and $1\le M<\infty$ there is $C<\infty$ such that for every
+$E\in\cls$ and all $\theta,\theta'\in\T$,
+\[
+\norm{S_\theta-S_{\theta'}}_{L^2(\SU(2);E)\to L^2(\SU(2);E)}\le C\,d_\T(\theta,\theta')^{\eta},
+\]
+with $\eta$ as in Theorem~\ref{thm:A} and $d_\T$ the distance on the circle.
+\end{corollary}
+
+Corollary~\ref{cor:holder} implies the conjugacy-circle condition~(1.3) of
+\cite[Theorem~1.5]{dlS19} (and condition~(5) of \cite{dLdlS15}) for the class
+$\cls$. The second condition, (1.4) of \cite{dlS19}, is the latitude
+estimate on the sphere, Theorem~\ref{thm:C} below. Together they give the
+group theorem.
+
+\begin{maintheorem}[groups and lattices]\label{thm:B}
+Let $G$ be a connected real Lie group
+whose Lie algebra is simple and has real rank at least two, and let
+$\Gamma\subset G$ be a lattice. Let $1<p\le2$ and $1\le M<\infty$. Then $G$
+and $\Gamma$ have de la Salle's property $(*_{\cls})$
+(Definition~\ref{def:star}); in particular they have strong Banach property
+$(T)$ with respect to $\cls$, and hence with respect to every class of
+complex Banach spaces of uniformly nontrivial type. The same holds for the
+finite products of higher rank groups considered in
+\cite[Theorem~5.11]{dlS19} and their lattices.
+\end{maintheorem}
+
+For $\delta\in[-1,1]$ let $T_\delta$ average a function on $S^2\subset\R^3$ over
+the circle $\{y:\ip xy=\delta\}$ (normalized arc length; $T_{\pm1}f(x)=f(\pm x)$).
+The latitude estimate was first proved by Yao \cite[Theorem~5.4]{Yao}, with
+his parabolic partition and his Theorem~4.6. We give a short second proof
+from Proposition~\ref{prop:dir} (Section~\ref{sec:latitude}).
+
+\begin{maintheorem}[the latitude estimate; for $\delta_0=0$ and some exponent, Yao {\cite[Theorem~5.4]{Yao}}]\label{thm:C}
+Let $1<p\le2$ and $1\le M<\infty$, and let $\varepsilon$ be as in
+Theorem~\ref{thm:A}. There is $C<\infty$ such that for every $E\in\cls$,
+every $\delta_0\in[-\frac12,\frac12]$ and every $\delta\in[-1,1]$,
+\[
+\norm{T_\delta-T_{\delta_0}}_{L^2(S^2;E)\to L^2(S^2;E)}\le C\,\abs{\delta-\delta_0}^{\varepsilon/2}.
+\]
+\end{maintheorem}
+
+The statement (for $\delta_0=0$, with some exponent) is Yao's; the proof in
+Section~\ref{sec:latitude} is new and uses, from \cite{Yao}, only what
+Theorem~\ref{thm:A} uses.
+
+\subsection{What is new and what is not}
+Strong property $(T)$ was introduced by Lafforgue \cite{Laf08}. Over
+non-Archimedean local fields, strong Banach property $(T)$ with respect to
+every class of uniformly nontrivial type is due to Lafforgue \cite{Laf09}
+and Liao \cite{Liao14}, and de la Salle extended it to all lattices
+\cite[Theorem~1.4]{dlS19}. Over $\R$, strong property $(T)$ for Hilbert spaces was proved
+by Lafforgue \cite{Laf08} for $\SL_3(\R)$ and the groups in his statement
+that contain it, and by de Laat and de la Salle \cite{dLdlS15} for all
+connected simple Lie groups of real rank $\ge2$, also for their class
+$\mathcal E_{10}$ of Banach spaces and for groups with infinite center; de la Salle
+\cite{dlS19} reduced the Banach version, for groups and all their lattices,
+to the compact estimates (1.3)--(1.5) of his Theorem~1.5. He called the
+real case with all spaces of nontrivial type ``the main open problem on the
+subject'' \cite[Introduction]{dlS19}; it is recorded as open again in
+\cite{LdSW}. In \cite[Section~2.3]{dlS-AIF} de la Salle conjectured the
+H\"older bounds for $T_\delta$ and $S_\theta$ for every space of nontrivial
+type.
+
+Yao's preprint \cite{Yao} proves the latitude estimate
+\cite[Theorem~5.4]{Yao} for every class of uniformly nontrivial type, and
+hence strong Banach property $(T)$ for $\SL_3(\R)$ \cite[Theorem~1.2]{Yao}.
+Combined with \cite[Theorem~1.5, second case, $n=2$]{dlS19}, Yao's estimate
+alone already gives Theorem~\ref{thm:B} for every $G$ whose Lie algebra
+contains $\mathfrak{sl}_3(\R)$, and for its lattices. \emph{That part is not
+ours.} Every simple real Lie algebra of real rank at least two contains
+$\mathfrak{sl}_3(\R)$ or $\mathfrak{sp}_4(\R)$. The remaining algebras, those
+that contain $\mathfrak{sp}_4(\R)$ but no $\mathfrak{sl}_3(\R)$, are those of
+real rank two whose restricted root system is $B_2=C_2$ or $BC_2$
+(Proposition~\ref{prop:scope}); they need the circle condition~(1.3), which
+is Corollary~\ref{cor:holder}. So the new content of this manuscript is
+Theorem~\ref{thm:A}, and its consequence: Theorem~\ref{thm:B} for the
+groups of type $B_2$ and $BC_2$ (all connected groups with these Lie
+algebras, including those with infinite center) and their lattices. In
+addition, the short proof of Theorem~\ref{thm:C} in Section~\ref{sec:latitude}
+gives a second proof of Yao's latitude estimate, and with it of his theorem
+for $\SL_3(\R)$; its point is that in height and azimuth coordinates the
+latitude operator has no fold (the mixed derivative of the azimuthal shift
+is $(1-\delta^2)Q^{-3/2}>0$). With it, the whole of Theorem~\ref{thm:B} uses
+from \cite{Yao} only Section~3 and Lemma~2.3, and not Sections~4 and~5.
+
+Several consequences of strong Banach property $(T)$ for uniformly convex
+spaces are already known by other methods, and \emph{we do not claim them}.
+Bader, Furman, Gelander and Monod conjectured that higher rank groups with
+finite center and their lattices have fixed points for affine isometric
+actions on superreflexive spaces \cite[Conjecture~1.6]{BFGM}; de Laat and
+de la Salle proved this conjecture in 2023 \cite[Theorems~A and~B]{dLdlS23},
+after Oppenheim's work on $\SL_n(\Z)$ \cite{Opp}, and also obtained the
+super-expander consequence \cite[Corollary~C]{dLdlS23}. What strong Banach
+property $(T)$ adds beyond those fixed-point results is: Kazhdan projections
+and exponential convergence for representations of small exponential growth
+(not only isometric ones), the full range of nontrivial type (which
+contains some nonreflexive spaces), and groups with infinite center.
+Compared with the earlier results on strong property $(T)$
+\cite{dLdlS15,dlS19}, which hold for smaller classes of Banach spaces, the
+new point of Theorem~\ref{thm:B} is the full range of uniformly nontrivial
+type.
+
+\subsection{The idea of the proof of Theorem~\ref{thm:A}}
+Write a point of $\SU(2)\cong S^3\subset\C^2$ by a height $y\in[-1,1]$ and
+two angles $(t,u)\in\T^2$. Haar measure becomes $\frac{dy}2$ times the
+Haar measure of the torus, $P_R$ acts on the angle $t$ only, and $S_0$
+becomes, for each output height $y$, an integral over the input height $x$
+of translations of the torus by a vector $\pm\Gamma(x,y)\in\R^2$
+(Lemma~\ref{lem:kernel}). So $S_0$ is a one-variable integral operator whose
+kernel takes values in the translations of the torus. Its ``mixed
+curvature'' is
+$\partial_x\partial_y\Gamma=\pm(1-x^2-y^2)^{-3/2}(\kappa,1)$ with
+$\kappa=(x+y-1)/2$. At an angular frequency $(k,n)$ the bilinear part of
+the phase is $\propto(n+\kappa k)xy$, and Yao's finite Fourier estimate
+(Bourgain's theorem in Yao's form) gives decay wherever $n+\kappa k$ is
+large. The phase degenerates on the fold $n+\kappa(x,y)k=0$. There we
+keep the frequency cutoff $\chi\bigl((n+\kappa k)/B\bigr)$ in its form as an
+integral of translations of the torus. Because $\kappa$ depends linearly
+on the output height $y$, this integral contains a new bilinear
+translation, of size $R/B$, between the output height and the integration
+variable of the cutoff; Yao's estimate applies to it again
+(Lemma~\ref{lem:fold}). The proof does not use Yao's parabolic partition
+\cite[Lemma~4.4]{Yao} or his Theorems~4.6 and~5.4.
+
+\subsection{Organization}
+Section~\ref{sec:yao} recalls the input from \cite{Yao} and proves a
+directional form of it. Section~\ref{sec:geometry} computes $S_0$ in the
+torus coordinates. Section~\ref{sec:proofA} proves Theorem~\ref{thm:A},
+Section~\ref{sec:holder} proves Corollary~\ref{cor:holder},
+Section~\ref{sec:latitude} proves Theorem~\ref{thm:C}, and
+Section~\ref{sec:groups} proves Theorem~\ref{thm:B}. Section~\ref{sec:remarks}
+contains remarks; of these, only the bound $\varepsilon\le\frac12$ of
+Remark~\ref{rem:scalar} is used elsewhere. Section~\ref{sec:inputs}
+lists the inputs that are not proved here, and Section~\ref{sec:record}
+records the provenance and the checks of this manuscript.
+
+\section{The finite Fourier input and a directional estimate}\label{sec:yao}
+
+Throughout, $1<p\le2$ and $1\le M<\infty$ are fixed, and constants may depend
+on $p,M$ and on the fixed cutoff functions, never on $E\in\cls$, on $R$, or on
+the other running parameters unless said so. Fourier transforms on $\R$ are
+$\widehat f(\xi)=\int f(s)e^{-is\xi}\,ds$. For a Banach space $E$ and
+$\Delta>0$ let $\mathcal B_\Delta(E)$ be the space of $f\in L^2(\R;E)$ whose
+distributional Fourier transform is supported in $[-\Delta,\Delta]$
+\cite[Section~3.1]{Yao}.
+
+\begin{lemma}[{Yao \cite[Lemma~2.3]{Yao}}]\label{lem:L2}
+If $E\in\cls$, then every closed subspace of $L^2(\Omega;E)$, for any measure
+space $\Omega$, belongs to $\cls$.
+\end{lemma}
+
+The proof is Fubini and Minkowski's inequality in $L^{2/p}(\Omega)$
+applied to \eqref{eq:type} pointwise; subspaces inherit the constant.
+
+\begin{lemma}[{Yao \cite[Corollary~3.6 and estimate~(10) in the proof of Theorem~3.7]{Yao}}]\label{lem:yao}
+There are an integer $A\ge2$ and constants $\delta>0$, $q\in(0,1)$ depending
+only on $p,M$ with the following property, where
+$\varepsilon=\log(1/q)/\log A$. For $0<a<b$ there is $C$ depending only on
+$p,M,a,b$ such that for every $E\in\cls$, $H\ge1$ and every
+$G\in L^2([0,1]\times\R;E)$ whose Fourier transform in the second variable is
+supported, for almost every value of the first variable, in
+$\{a H\le\abs\xi\le bH\}$, one has
+\[
+\Bigl\|\int_0^1G(x,s+xy)\,dx\Bigr\|_{L^2([0,1]_y\times\R_s;E)}\le C\,H^{-\varepsilon}\norm G_{L^2([0,1]\times\R;E)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The constants $A,\delta,q$ are those of \cite[Corollary~3.6]{Yao} for the
+class $\cls$, which has type $>1$ in Yao's sense. Yao proves in the proof of
+his Theorem~3.7 the estimate \cite[(10)]{Yao}: for $c_0\le\abs c\le c_1$,
+$aH\le\abs r\le bH$, $\Delta\le\delta\abs r$ and
+$g\in L^2([0,1];\mathcal B_\Delta(E))$,
+\[
+\Bigl\|\int_0^1e^{icrxy}g(x,s+cxy)\,dx\Bigr\|_{L^2([0,1]\times\R;E)}\le CH^{-\varepsilon}\norm g ,
+\]
+with $C$ depending only on the class, $a,b,c_0,c_1$. We use $c=1$. Fix
+$0<\theta<\min\{\delta,1/2\}$, cover $\{a\le\abs\xi\le b\}$ by finitely many
+intervals $(r_\nu-\theta\abs{r_\nu},r_\nu+\theta\abs{r_\nu})$ with
+$a\le\abs{r_\nu}\le b$, and take a smooth partition of unity $(\chi_\nu)$
+subordinate to them, equal to $1$ in sum on a neighbourhood of the annulus. These choices depend
+only on $a,b,\theta$. Let $G_\nu$ be $G$ with the Fourier multiplier
+$\chi_\nu(\xi/H)$ applied in the second variable; its convolution kernel has
+$L^1$ norm independent of $H$, so $\norm{G_\nu}\le C\norm G$, and
+$G=\sum_\nu G_\nu$. With $r=Hr_\nu$ and $\Delta=\theta\abs r\le\delta\abs r$,
+the function $g_\nu(x,s)=e^{-irs}G_\nu(x,s)$ lies in
+$L^2([0,1];\mathcal B_\Delta(E))$ and
+$\int_0^1G_\nu(x,s+xy)\,dx=e^{irs}\int_0^1e^{irxy}g_\nu(x,s+xy)\,dx$.
+Apply \cite[(10)]{Yao} to each $\nu$ and sum.
+\end{proof}
+
+Lemma~\ref{lem:yao} is the only place where the type of $E$ enters. Yao
+derives \cite[(10)]{Yao} from Corollary~3.6, which rests on his
+Proposition~3.5 and on Bourgain's theorem in the finite Fourier form
+\cite[Theorem~2.2]{Yao}, \cite[Corollary~2.2]{LiaoNotes}, \cite[Theorem~1]{Bourgain}.
+
+\subsection*{How estimate (10) follows from Corollary~3.6}
+Estimate (10) is a step inside a proof in \cite{Yao}, not a numbered
+statement, so we recall Yao's short derivation for $c=1$; the only input is
+his Corollary~3.6. That corollary says: with $\Lambda_N=2\pi A^N$ and
+$(\mathcal T_{N,\beta}g)(y,s)=\int_0^1e^{i\Lambda_Nxy}g(x,s+\beta xy)\,dx$, one has
+$\norm{\mathcal T_{N,\beta}g}\le C_*q^N\norm g$ for every $E\in\cls$, $N\ge1$,
+$\beta\in[0,1]$, $\Delta>0$ with $\beta\Delta\le\delta\Lambda_N$ and
+$g\in L^2([0,1];\mathcal B_\Delta(E))$ (norms in $L^2([0,1]\times\R;E)$). Let
+$(\mathsf A_rg)(y,s)=\int_0^1e^{irxy}g(x,s+xy)\,dx$ with
+$g\in L^2([0,1];\mathcal B_\Delta(E))$ and $\Delta\le\delta\abs r$. Always
+$\norm{\mathsf A_rg}\le\norm g$, because translations are isometries of
+$L^2(\R;E)$. The changes of variables $s\mapsto-s$ and $x\mapsto1-x$ reduce
+$r<0$ to $r>0$ up to a factor of modulus one and a translation of the output
+\cite[(11)]{Yao}. Let $r\ge2\pi A$ and choose $N\ge1$ with
+$\Lambda_N\le r<A\Lambda_N$; put $\beta=\Lambda_N/r\in(A^{-1},1]$ and
+$\lambda=1/\beta$, so that $\beta\Delta\le\beta\delta r=\delta\Lambda_N$. The
+substitution $x=\beta u$ and the splitting of $[0,\lambda]$ into
+$K=\lceil\lambda\rceil$ intervals of length at most one give
+\[
+(\mathsf A_rg)(y,s)=\beta\sum_{j=1}^{K}e^{i\Lambda_N(j-1)y}\,
+(\mathcal T_{N,\beta}g_j)\bigl(y,s+\beta(j-1)y\bigr),\qquad
+g_j(v,s)=g\bigl(\beta(j-1+v),s\bigr)
+\]
+(with $g_j(v,\cdot)=0$ when $\beta(j-1+v)>1$), and
+$\sum_j\norm{g_j}^2=\lambda\norm g^2$. The factors $e^{i\Lambda_N(j-1)y}$ have
+modulus one and the translations in $s$ preserve the norm. Hence
+$\norm{\mathsf A_rg}\le\beta\,C_*q^N\sqrt K\,\sqrt\lambda\,\norm g
+\le\sqrt2\,C_*q^N\norm g$, and
+$q^N=A^{-N\varepsilon}\le(2\pi A/r)^{\varepsilon}$. If $aH\le\abs r\le bH$ with
+$H\ge1$, this gives $\norm{\mathsf A_rg}\le\sqrt2\,C_*(2\pi A/a)^\varepsilon
+H^{-\varepsilon}\norm g$ when $\abs r\ge2\pi A$. When $\abs r<2\pi A$ we have
+$H<2\pi A/a$, and the trivial bound gives
+$\norm{\mathsf A_rg}\le\norm g\le(2\pi A/a)^\varepsilon H^{-\varepsilon}\norm g$.
+This is \cite[(10)]{Yao} with $c=1$.
+
+\subsection*{Translations of the torus}
+Let $X=L^2(\T^2;E)$ with the probability Haar measure of $\T^2$; by
+Lemma~\ref{lem:L2}, $X\in\cls$. For $w\in\R^2$ let $\tau_w$ be the
+translation $(\tau_wg)(t,u)=g((t,u)+w)$, an isometry of $X$, and for
+$v\in\R^2$ and $\sigma\in\R$ put $U_v(\sigma)=\tau_{\sigma v}$. Write
+$e_l(t,u)=e^{i(l_1t+l_2u)}$ for $l=(l_1,l_2)\in\Z^2$. A \emph{trigonometric
+polynomial} in $X$ is a finite sum $g=\sum_lc_l\,e_l$ with $c_l\in E$; its
+frequencies are the $l$ with $c_l\ne0$. Such polynomials are dense in $X$
+(Fej\'er means). For $\varphi$ in the Schwartz class let $h_\varphi$ be the
+Schwartz function with $\varphi(\sigma)=\int h_\varphi(s)e^{is\sigma}\,ds$.
+For $v\in\R^2$ and $H>0$ define the Fourier multiplier $\varphi(D_v/H)$ by
+$e_l\mapsto\varphi(v\cdot l/H)e_l$.
+
+\begin{lemma}\label{lem:mult}
+(i) $\varphi(D_v/H)=\int h_\varphi(s)\,U_v(s/H)\,ds$; hence
+$\norm{\varphi(D_v/H)}_{X\to X}\le\norm{h_\varphi}_{L^1}$, for every $v$ and $H$.
+(ii) Let $c>0$ and $K>0$. If $g\in X$ is a trigonometric polynomial with
+frequencies in $\{\abs{l_1}+\abs{l_2}\le cK\}$, then
+$\norm{\partial_tg}+\norm{\partial_ug}\le C_cK\norm g$, and
+$\norm{\tau_wg-\tau_{w'}g}\le C_cK\abs{w-w'}\norm g$.
+\end{lemma}
+
+\begin{proof}
+(i) $U_v(s/H)e_l=e^{isv\cdot l/H}e_l$. (ii) Choose
+$\phi\in C_c^\infty(\R)$ equal to $1$ on $[-c,c]$; then
+$\partial_tg=K\,\varphi_1(D_{(1,0)}/K)g$ with
+$\varphi_1(\sigma)=i\sigma\phi(\sigma)$, and similarly for $\partial_u$; apply
+(i). The last bound follows from
+$\tau_wg-\tau_{w'}g=\int_0^1\frac{d}{dr}\tau_{w'+r(w-w')}g\,dr$.
+\end{proof}
+
+\begin{proposition}[directional form of Yao's estimate]\label{prop:dir}
+Let $0<a_0<b_0$. There is $C$ depending only on $p,M,a_0,b_0$ with the
+following property. Let $E\in\cls$, $v\in\R^2$, $H>0$, and let
+$F\in L^2([0,1];X)$ take values in the trigonometric polynomials with
+frequencies in a finite set $S\subset\Z^2$ such that
+$a_0H\le\abs{v\cdot l}\le b_0H$ for all $l\in S$. Then
+\[
+\Bigl\|\int_0^1U_v(uw)F(u)\,du\Bigr\|_{L^2([0,1]_w;X)}\le C(1+H)^{-\varepsilon}\norm F_{L^2([0,1];X)} .
+\]
+\end{proposition}
+
+\begin{proof}
+For $H<1$ the left side is at most $\norm F_{L^1([0,1];X)}\le\norm F$, since
+every $U_v(uw)$ is an isometry. Let $H\ge1$. Fix a Schwartz function $h$ with
+$\norm h_{L^2}=1$ and $\supp\widehat h\subseteq[-1,1]$, and for $T\ge1$ put
+$h_T(s)=T^{-1/2}h(s/T)$, so that $\norm{h_T}_2=1$,
+$\norm{h_T'}_2=T^{-1}\norm{h'}_2$ and $\supp\widehat{h_T}\subseteq[-1/T,1/T]$.
+Define $G(u,s)=h_T(s)\,U_v(s)F(u)$ on $[0,1]\times\R$. Since $U_v(s)$ is an
+isometry, $\norm G_{L^2([0,1]\times\R;X)}=\norm F_{L^2([0,1];X)}$. Writing
+$F(u)=\sum_{l\in S}c_l(u)e_l$ we get
+$G(u,s)=\sum_{l\in S}h_T(s)e^{isv\cdot l}c_l(u)e_l$, whose Fourier transform in
+$s$ is supported in $\bigcup_{l\in S}[v\cdot l-1/T,\,v\cdot l+1/T]$, hence in
+$\{\frac{a_0}2H\le\abs\xi\le2b_0H\}$ once $T\ge2/a_0$. Lemma~\ref{lem:yao},
+applied with the space $X\in\cls$, gives
+\[
+\Bigl\|\int_0^1G(u,s+uw)\,du\Bigr\|_{L^2([0,1]_w\times\R_s;X)}\le CH^{-\varepsilon}\norm F .
+\]
+Now $G(u,s+uw)=h_T(s+uw)\,U_v(s)\,U_v(uw)F(u)$. Replacing $h_T(s+uw)$ by
+$h_T(s)$ changes the integral, by Minkowski's inequality and $\abs{uw}\le1$, by
+at most $\norm{h_T'}_2\norm F_{L^1([0,1];X)}\le T^{-1}\norm{h'}_2\norm F$ in
+$L^2_{w,s}X$. The remaining function is
+$h_T(s)\,U_v(s)\int_0^1U_v(uw)F(u)\,du$, whose norm in $L^2_{w,s}X$ equals
+$\norm{\int_0^1U_v(uw)F(u)\,du}_{L^2_wX}$ because $\norm{h_T}_2=1$ and
+$U_v(s)$ is an isometry. Let $T\to\infty$.
+\end{proof}
+
+The constant does not depend on the direction or the length of $v$; only the
+size $H$ of the frequencies $v\cdot l$ matters.
+
+\section{Torus coordinates on \texorpdfstring{$\SU(2)$}{SU(2)}}\label{sec:geometry}
+
+Identify $g\in\SU(2)$ with its first row $z=(z_1,z_2)\in S^3\subset\C^2$, so
+$g=\bigl(\begin{smallmatrix}z_1&z_2\\-\bar z_2&\bar z_1\end{smallmatrix}\bigr)$.
+For $g,h$ with first rows $z,w$, the $(1,1)$ entry of $gh^{-1}=gh^*$ is
+$\ip zw=z_1\bar w_1+z_2\bar w_2$.
+
+\begin{lemma}[coordinates]\label{lem:coord}
+Write
+$z=\bigl(\sqrt{(1+y)/2}\,e^{it},\ \sqrt{(1-y)/2}\,e^{i(t+u)}\bigr)$ with
+$y\in[-1,1]$ and $(t,u)\in\T^2$. Then the probability Haar measure of
+$\SU(2)$ is $\frac{dy}2\otimes\frac{dt\,du}{4\pi^2}$, the operator
+$\lambda(d_\theta)$ is the translation $t\mapsto t-\theta$, and $P_R$ acts on
+$c(y)e^{i(kt+nu)}$ as multiplication by $\psi(-k/R)$.
+\end{lemma}
+
+\begin{proof}
+For the uniform measure on $S^3$, $\abs{z_1}^2$ is uniform on $[0,1]$ and the
+arguments of $z_1,z_2$ are independent and uniform; the change
+$(\arg z_1,\arg z_2)\mapsto(t,u)=(\arg z_1,\arg z_2-\arg z_1)$ preserves the
+Haar measure of $\T^2$. The first row of $d_{-\theta}g$ is $e^{-i\theta}z$,
+so $\lambda(d_\theta)$ shifts $t$ by $-\theta$ and fixes $y,u$; then
+$\Pi_m$ keeps the modes with $k=-m$.
+\end{proof}
+
+\begin{lemma}[the kernel of $S_0$]\label{lem:kernel}
+Let $D(x,y)=1-x^2-y^2$ and, for $D>0$, let $\Gamma(x,y)=(A_1,B_1)$ be given
+by $B_1\in(0,\pi)$ and $A_1\in(-\pi,0)$ with
+\[
+\cos B_1=\frac{-xy}{\sqrt{(1-x^2)(1-y^2)}},\qquad
+(\cos A_1,\sin A_1)=\frac{(1+x+y,\,-\sqrt D)}{\sqrt{2(1+x)(1+y)}} .
+\]
+For a continuous $f$ on $\SU(2)$ and an output point with height $\abs y<1$
+and angles $(t,u)$,
+\[
+(S_0f)(y,t,u)=\sum_{\sigma=\pm1}\int_{\{x:\,D(x,y)>0\}}f\bigl(x,(t,u)+\sigma\Gamma(x,y)\bigr)\frac{dx}{2\pi\sqrt{D(x,y)}} .
+\]
+\end{lemma}
+
+\begin{proof}
+By definition $(S_0f)(z)=\frac1{2\pi}\int_0^{2\pi}f(c_\alpha^{-1}z)\,d\alpha$ with
+$c_\alpha=d_\alpha u_0d_{-\alpha}$; $c_\alpha$ runs uniformly over the matrices
+$\bigl(\begin{smallmatrix}2^{-1/2}&\beta\\-\bar\beta&2^{-1/2}\end{smallmatrix}\bigr)$,
+$\abs\beta=2^{-1/2}$. The first row of $c_\alpha^{-1}g=c_\alpha^*g$ is
+$w=2^{-1/2}(z+e^{i\phi}z^\perp)$ with $z^\perp=(-\bar z_2,\bar z_1)$ and
+$e^{i\phi}=-\sqrt2\beta$ uniform on the circle. These are the $w$ with
+$\ip zw=2^{-1/2}$. The height of $w$ is
+$x=2\abs{w_1}^2-1=-2\operatorname{Re}(e^{-i\phi}z_1z_2)
+=-\sqrt{1-y^2}\cos(\phi-\arg(z_1z_2))$. Each value of $x$ with $D(x,y)>0$ is
+taken at exactly two values of $\phi$, and at both of them
+$\abs{dx/d\phi}=\sqrt{D(x,y)}$. So each of the two points carries the
+density $dx/(2\pi\sqrt{D(x,y)})$. Write the angles of $w$ as $(t+A,u+B)$. With
+$a_\pm=\sqrt{(1\pm x)(1\pm y)}/2$, the incidence $\ip zw=2^{-1/2}$ reads
+$e^{-iA}(a_++a_-e^{-iB})=2^{-1/2}$. Taking moduli, and using
+$a_+^2+a_-^2=(1+xy)/2$ and $a_+a_-=\sqrt{(1-x^2)(1-y^2)}/4$, gives the formula
+for $\cos B$, so $B=\pm B_1$; then
+$e^{iA}=\sqrt2(a_++a_-e^{-iB})$ gives $A=A_1$ for $B=B_1$, with the stated
+cosine and sine (use
+$a_-\cos B_1=-xy/(2\sqrt{(1+x)(1+y)})$ and
+$a_-\sin B_1=\sqrt D/(2\sqrt{(1+x)(1+y)})$), and $A=-A_1$ for $B=-B_1$. The
+two incident points of height $x$ are the points with $B=B_1$ and $B=-B_1$.
+\end{proof}
+
+\begin{lemma}[mixed derivative]\label{lem:mixed}
+On $I^2$, $I=[-\frac12,\frac12]$, we have $D\ge\frac12$, $\Gamma$ is smooth
+on a neighbourhood of $I^2$, and
+\[
+\partial_xB_1=\frac{y}{(1-x^2)\sqrt D},\qquad
+\partial_xA_1=\frac{1+x-y}{2(1+x)\sqrt D},
+\]
+\[
+\partial_x\partial_y\Gamma=D^{-3/2}\,(\kappa,1),\qquad \kappa(x,y)=\frac{x+y-1}2 .
+\]
+\end{lemma}
+
+\begin{proof}
+With $c=-xy(1-x^2)^{-1/2}(1-y^2)^{-1/2}$ we have
+$\partial_xc=-y(1-x^2)^{-3/2}(1-y^2)^{-1/2}$ and
+$\sin B_1=\sqrt{1-c^2}=\sqrt D/\sqrt{(1-x^2)(1-y^2)}$, so
+$\partial_xB_1=-\partial_xc/\sin B_1=y/((1-x^2)\sqrt D)$; then
+$\partial_y\partial_xB_1=(1-x^2)^{-1}(D^{-1/2}+y^2D^{-3/2})=D^{-3/2}$. For
+$A_1=\arg(X+iY)$ with $X=1+x+y$, $Y=-\sqrt D$ we have
+$X^2+Y^2=2(1+x)(1+y)$ and
+$XY_x-YX_x=(x(1+x+y)+D)/\sqrt D=(1+y)(1+x-y)/\sqrt D$, which gives
+$\partial_xA_1$; then
+$\partial_y\partial_xA_1=\frac{-D+y(1+x-y)}{2(1+x)D^{3/2}}=\frac{(1+x)(x+y-1)}{2(1+x)D^{3/2}}$.
+On $I^2$ we have $D\ge\frac12$, so $\abs{\cos B_1}<1$ and $Y=-\sqrt D<0$;
+hence $B_1=\arccos c$ and $A_1=\arg(X+iY)\in(-\pi,0)$ are smooth on a
+neighbourhood of $I^2$.
+\end{proof}
+
+We checked the formulas of Lemmas~\ref{lem:kernel} and~\ref{lem:mixed} also by
+computer: exact symbolic differentiation, and a Monte Carlo test of the
+branch formula on points generated from the definition of $S_0$ (largest
+error $3\cdot10^{-15}$ on $20000$ samples); see Section~\ref{sec:record}.
+
+\begin{lemma}[localization]\label{lem:local}
+Let $b\in C_c^\infty((-\frac12,\frac12))$ with $b\ge0$ and $b(0)>0$, and let
+$M_b$ be multiplication by $b(y)$, $y$ the height. There is $c_b>0$ such that
+for every Banach space $E$ and every $R$,
+\[
+\norm{P_RS_0}_{L^2(\SU(2);E)}\le c_b^{-1}\norm{M_bS_0M_bP_R}_{L^2(\SU(2);E)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho(h)f(z)=f(zh)$ be the right regular representation. It is
+isometric and commutes with every $\lambda(g)$, hence with $S_0$ and $P_R$,
+and $\rho(h)^{-1}M_b\rho(h)$ is multiplication by $b(y(zh^{-1}))$. Hence
+$V=\int\rho(h)^{-1}M_bS_0M_b\rho(h)\,dh$ is the operator with the incidence
+measure of $S_0$ weighted by
+$c(z,w)=\int b(y(zh))\,b(y(wh))\,dh$, where $y(\cdot)$ is the height. The first
+entry of the row vector $zh$ is $z\cdot\zeta=z_1\zeta_1+z_2\zeta_2$, where
+$\zeta$ is the first column of $h$, uniform on $S^3$. Two incident pairs
+$(z,w)$ and $(z',w')$ have the same Hermitian Gram matrix, so $z'=zU$, $w'=wU$
+for a unitary $U$; since $U\zeta$ is again uniform, $c(z',w')=c(z,w)=:c_b$. For
+$z=(1,0)$, $w=2^{-1/2}(1,1)$ and $\zeta=2^{-1/2}(1,i)$ both heights vanish, so
+$c_b>0$. Thus $V=c_bS_0$ and
+$c_b\norm{P_RS_0f}=\norm{VP_Rf}\le\int\norm{M_bS_0M_bP_R\,\rho(h)f}\,dh$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+\subsection{Reduction}
+Fix $\psi$ with $\supp\psi\subseteq\{a_\psi\le\abs\sigma\le b_\psi\}$,
+$0<a_\psi<b_\psi$, and $b$ as in Lemma~\ref{lem:local}. Put
+$I=[-\frac12,\frac12]$, $X=L^2(\T^2;E)$, and
+$a(x,y)=b(x)b(y)/(2\pi\sqrt{D(x,y)})$, a smooth function on $I^2$. For
+$\sigma=\pm1$ define on $L^2(I;X)$
+\[
+(\mathcal T_\sigma F)(y)=\int_Ia(x,y)\,\tau_{\sigma\Gamma(x,y)}F(x)\,dx .
+\]
+By Lemma~\ref{lem:kernel} (which extends from continuous functions to
+$L^2$ by density, both sides being bounded operators on the functions
+supported in heights $x\in I$), for $f\in L^2(\SU(2);E)$ and $F=(P_Rf)|_I$
+(viewed as a function of the height with values in $X$),
+$M_bS_0M_bP_Rf=(\mathcal T_++\mathcal T_-)F$ on $I$ and $0$ elsewhere. By
+Lemma~\ref{lem:coord} the Haar measure is $\frac{dy}2$ times the Haar measure
+of $\T^2$, so
+\[
+\norm{M_bS_0M_bP_Rf}_{L^2(\SU(2);E)}=2^{-1/2}\norm{(\mathcal T_++\mathcal T_-)F}_{L^2(I;X)},
+\qquad
+\norm F_{L^2(I;X)}\le2^{1/2}\norm{P_Rf}\le C_\psi\norm f ,
+\]
+where the last step is the uniform bound for $P_R$ of Section~\ref{sec:intro}.
+By Lemma~\ref{lem:local} and the density of functions with finitely many
+angular frequencies (Fej\'er means in $(t,u)$), it suffices to prove
+\begin{equation}\label{eq:goal}
+\norm{\mathcal T_\sigma F}_{L^2(I;X)}\le CR^{-\eta}\norm F_{L^2(I;X)}
+\end{equation}
+for $F$ with values in trigonometric polynomials with frequencies in a finite
+set of $(k,n)$ with $a_\psi R\le\abs k\le b_\psi R$ (Lemma~\ref{lem:coord}).
+
+Let $\chi\in C_c^\infty(\R)$ be even, $\chi=1$ on $[-1,1]$,
+$\supp\chi\subseteq[-2,2]$, and $d(s)=\chi(s/2)-\chi(s)$, so
+$\supp d\subseteq\{1\le\abs s\le4\}$ and
+$\chi(s)+\sum_{h\ge0}d(s/2^h)=1$. Put $D_\psi=4(1+b_\psi)$. With the
+multipliers in the variable $n$ (Lemma~\ref{lem:mult}(i) with $v=(0,1)$),
+\[
+F=F_{\rm low}+\sum_{j\ge0}F_j,\qquad F_{\rm low}=\chi\bigl(D_{(0,1)}/(D_\psi R)\bigr)F,\quad
+F_j=d\bigl(D_{(0,1)}/(2^jD_\psi R)\bigr)F,
+\]
+a finite sum, with $\norm{F_{\rm low}},\norm{F_j}\le C\norm F$. The
+frequencies of $F_{\rm low}$ have $\abs n\le2D_\psi R$; those of $F_j$ have
+$K\le\abs n\le4K$ with $K=2^jD_\psi R$, and $\abs k\le b_\psi R\le K/4$.
+Hence \eqref{eq:goal} follows, by summing a geometric series, from the
+following proposition, with $\eta=\frac18\min\{1,\varepsilon\}$.
+
+\begin{proposition}\label{prop:pieces}
+Let $\sigma=\pm1$ and let $G\in L^2(I;X)$ take values in trigonometric
+polynomials with frequencies in a finite set $S$.
+\begin{enumerate}
+\item[(a)] If $K\ge1$ and $\abs k\le K/4$, $K\le\abs n\le4K$ for all
+$(k,n)\in S$, then $\norm{\mathcal T_\sigma G}\le CK^{-\eta}\norm G$.
+\item[(b)] If $R\ge1$ and $a_\psi R\le\abs k\le b_\psi R$,
+$\abs n\le2D_\psi R$ for all $(k,n)\in S$, then
+$\norm{\mathcal T_\sigma G}\le CR^{-\eta}\norm G$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Rectangles}
+Fix $K\ge1$ (in case (b), $K=R$). Let $J=\lceil K^{3/8}\rceil$,
+$\ell=1/J$ and $B=K^{7/8}$. Split $I$ into the intervals
+$I_i=[x_i,x_i+\ell)$, $x_i=-\frac12+(i-1)\ell$, $1\le i\le J$ (the last one
+closed); we use the same intervals $I_j=[y_j,y_j+\ell)$ for the output.
+Put $\kappa_{ij}=\kappa(x_i,y_j)$ and
+$\gamma_{ij}=\sigma D(x_i,y_j)^{-3/2}$, so that $1\le\abs{\gamma_{ij}}\le2^{3/2}$,
+and $\abs\kappa\le1$ on $I^2$. Since $J\le2K^{3/8}$,
+\begin{equation}\label{eq:scales}
+\ell^2B\ge\tfrac14K^{1/8},\qquad K\ell^3\le K^{-1/8},\qquad
+\ell\le K^{-3/8},\qquad K\ell/B\le K^{-1/4},\qquad K/B=K^{1/8}.
+\end{equation}
+
+For each pair $(i,j)$ let $\mathcal Q_{ij}$ be a Fourier multiplier on $X$ with
+$\norm{\mathcal Q_{ij}}\le C_0$, and define
+\[
+(\mathcal W G)(y)=\sum_i\int_{I_i}a(x,y)\,\tau_{\sigma\Gamma(x,y)}\mathcal Q_{ij}G(x)\,dx\qquad(y\in I_j).
+\]
+Let $a_{ij}=a(x_i,y_j)$ and
+\[
+\widetilde\Gamma_{ij}(x,y)=\Gamma(x,y_j)-\Gamma(x_i,y_j)+\Gamma(x_i,y)+\partial_x\partial_y\Gamma(x_i,y_j)(x-x_i)(y-y_j),
+\]
+and let $\widetilde{\mathcal W}$ be $\mathcal W$ with $a$ replaced by $a_{ij}$ and
+$\Gamma$ by $\widetilde\Gamma_{ij}$ on $I_i\times I_j$.
+
+\begin{lemma}[freezing]\label{lem:freeze}
+If all frequencies in $S$ satisfy $\abs k+\abs n\le c_1K$, then
+$\norm{\mathcal WG-\widetilde{\mathcal W}G}\le C\,C_0(\ell+K\ell^3)\norm G$, with
+$C$ depending also on $c_1$.
+\end{lemma}
+
+\begin{proof}
+On $I_i\times I_j$, $\abs{a-a_{ij}}\le C\ell$, and
+$\Gamma-\widetilde\Gamma_{ij}$ is the integral of
+$\partial_x\partial_y\Gamma-\partial_x\partial_y\Gamma(x_i,y_j)$ over the rectangle
+between $(x_i,y_j)$ and $(x,y)$, so $\abs{\Gamma-\widetilde\Gamma_{ij}}\le C\ell^3$.
+The multiplier $\mathcal Q_{ij}$ keeps the frequencies, so by
+Lemma~\ref{lem:mult}(ii) the translation error is at most
+$C K\ell^3C_0\norm{G(x)}$. For each $y$, the sum over $i$ is one integral
+over $I$, so pointwise in $y$ the difference is at most
+$CC_0(\ell+K\ell^3)\int_I\norm{G(x)}\,dx\le CC_0(\ell+K\ell^3)\norm G_{L^2(I;X)}$.
+\end{proof}
+
+\begin{lemma}[one frozen rectangle]\label{lem:rect}
+Let $v_{ij}=\ell^2\gamma_{ij}(\kappa_{ij},1)$ and $0<a_0<b_0$. If $g\in
+L^2(I_i;X)$ takes values in trigonometric polynomials with frequencies $l$
+in a finite set, all satisfying $a_0H\le\abs{v_{ij}\cdot l}\le b_0H$, then
+\[
+\Bigl\|\int_{I_i}a_{ij}\tau_{\sigma\widetilde\Gamma_{ij}(x,\cdot)}g(x)\,dx\Bigr\|_{L^2(I_j;X)}\le C\ell(1+H)^{-\varepsilon}\norm g_{L^2(I_i;X)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The translations commute. The term $\Gamma(x,y_j)-\Gamma(x_i,y_j)$ depends
+only on $x$; it is an isometry applied to $g(x)$ that keeps its frequencies.
+The term $\Gamma(x_i,y)$ depends only on $y$; it is an isometry of the
+output. With $x=x_i+\ell u$, $y=y_j+\ell w$, the last term is
+$U_{v_{ij}}(uw)$ by Lemma~\ref{lem:mixed}. The Jacobian $dx=\ell\,du$ gives
+the factor $\ell$, and the rescalings of the $L^2$ norms of input and output
+cancel. Apply Proposition~\ref{prop:dir}.
+\end{proof}
+
+If every block of a $J\times J$ block operator from
+$\bigoplus_iL^2(I_i;X)$ to $\bigoplus_jL^2(I_j;X)$ has norm at most $b_*$,
+then by Cauchy--Schwarz the norm of the whole operator is at most $Jb_*$. With
+$b_*=C\ell(\dots)$ and $J\ell=1$ this removes the factor $\ell$.
+
+\subsection{Proof of Proposition~\ref{prop:pieces}(a)}
+Take $\mathcal Q_{ij}=\Id$. For $(k,n)\in S$ and every $\abs\kappa\le1$,
+$\frac34K\le\abs{n+\kappa k}\le5K$, so
+$\abs{v_{ij}\cdot(k,n)}=\ell^2\abs{\gamma_{ij}}\abs{n+\kappa_{ij}k}$ lies between
+$\frac34H$ and $5\cdot2^{3/2}H$ with $H=\ell^2K$. By Lemma~\ref{lem:rect} and
+the block bound, $\norm{\widetilde{\mathcal W}G}\le C(\ell^2K)^{-\varepsilon}\norm G$
+for the functions $G$ of part~(a) (not for all of $L^2(I;X)$), and
+Lemma~\ref{lem:freeze} (with $c_1=5$) adds $C(\ell+K\ell^3)\norm G$. By
+\eqref{eq:scales}, $\ell^2K\ge\ell^2B\ge\frac14K^{1/8}$, so
+$\norm{\mathcal T_\sigma G}\le C(K^{-\varepsilon/8}+K^{-3/8}+K^{-1/8})\norm G\le
+CK^{-\eta}\norm G$.
+
+\subsection{Proof of Proposition~\ref{prop:pieces}(b)}
+Now $K=R$. Let $L_{ij}=D_{(\kappa_{ij},1)}$, the multiplier with symbol
+$\kappa_{ij}k+n$, and $Q_{ij}=\chi(L_{ij}/B)$. Then
+$\mathcal T_\sigma=\mathcal W^{\rm away}+\mathcal W^{\rm fold}$, where
+$\mathcal W^{\rm away}$ uses $\mathcal Q_{ij}=\Id-Q_{ij}$ and
+$\mathcal W^{\rm fold}$ uses $\mathcal Q_{ij}=Q_{ij}$; both have
+$C_0\le1+\norm{h_\chi}_1$ by Lemma~\ref{lem:mult}(i). All frequencies have
+$\abs k+\abs n\le(b_\psi+2D_\psi)R$.
+
+\emph{Away from the fold.} Write
+$\Id-Q_{ij}=\sum_{h\ge0}d(L_{ij}/(2^hB))$ (a finite sum on $S$); each term has
+norm at most $\norm{h_d}_1$, and on its range
+$2^hB\le\abs{\kappa_{ij}k+n}\le4\cdot2^hB$, so
+$H_h\le\abs{v_{ij}\cdot l}\le4\cdot2^{3/2}H_h$ with $H_h=\ell^22^hB$. By
+Lemma~\ref{lem:rect}, the frozen block $(i,j)$ has norm at most
+$C\ell\sum_hH_h^{-\varepsilon}\le C\ell(\ell^2B)^{-\varepsilon}/(1-2^{-\varepsilon})$. With
+the block bound, Lemma~\ref{lem:freeze} and \eqref{eq:scales},
+\[
+\norm{\mathcal W^{\rm away}G}\le C\bigl(R^{-\varepsilon/8}+R^{-3/8}+R^{-1/8}\bigr)\norm G .
+\]
+
+\emph{At the fold.} For $\kappa\in\R$ put
+$Q_\kappa=\chi(D_{(\kappa,1)}/B)=\int h_\chi(s)\tau_{(s/B)(\kappa,1)}\,ds$. For
+$x\in I_i$, $y\in I_j$ we have
+$\abs{\kappa_{ij}-\kappa(x,y)}=\frac12\abs{(x-x_i)+(y-y_j)}\le\ell$, and the two
+translations $\tau_{(s/B)(\kappa_{ij},1)}$ and $\tau_{(s/B)(\kappa(x,y),1)}$ differ
+by a translation by $\bigl(s(\kappa_{ij}-\kappa(x,y))/B,0\bigr)$. By
+Lemma~\ref{lem:mult}(ii) (all frequencies satisfy
+$\abs k+\abs n\le(b_\psi+2D_\psi)R$),
+\[
+\norm{(Q_{ij}-Q_{\kappa(x,y)})G(x)}\le\frac{\ell}{B}\Bigl(\int\abs{s\,h_\chi(s)}\,ds\Bigr)\norm{\partial_tG(x)}\le C\frac{R\ell}{B}\norm{G(x)} .
+\]
+As in Lemma~\ref{lem:freeze}, replacing $Q_{ij}$ by $Q_{\kappa(x,y)}$ in
+$\mathcal W^{\rm fold}$ therefore costs at most $CR\ell B^{-1}\norm G\le
+CR^{-1/4}\norm G$. What remains is
+\[
+(\mathcal ZG)(y)=\int_Ia(x,y)\,\tau_{\sigma\Gamma(x,y)}\,Q_{\kappa(x,y)}G(x)\,dx .
+\]
+Each $\tau_{\sigma\Gamma(x,y)}$ is an isometry, so Minkowski's inequality in
+$L^2(I;X)$ gives
+\[
+\norm{\mathcal ZG}\le\norm a_\infty\int_I\norm{Q_{\kappa(x,\cdot)}G(x)}_{L^2(I;X)}\,dx,
+\]
+and Lemma~\ref{lem:fold} below gives
+$\norm{\mathcal ZG}\le C(R/B)^{-\varepsilon}\norm G=CR^{-\varepsilon/8}\norm G$.
+Adding up, $\norm{\mathcal T_\sigma G}\le CR^{-\eta}\norm G$.
+
+\begin{lemma}[the fold]\label{lem:fold}
+For every $x\in I$ and every trigonometric polynomial $g\in X$ whose
+frequencies satisfy $a_\psi R\le\abs k\le b_\psi R$,
+\[
+\Bigl(\int_I\norm{Q_{\kappa(x,y)}g}_X^2\,dy\Bigr)^{1/2}\le C\Bigl(1+\frac RB\Bigr)^{-\varepsilon}\norm g_X .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $y=-\frac12+w$, $w\in[0,1]$. Then $\kappa(x,y)=\kappa_0+w/2$ with
+$\kappa_0=\kappa(x,-\frac12)$, and
+$\tau_{(s/B)(\kappa_0+w/2,1)}=\tau_{(sw/(2B),0)}\,\tau_{(s/B)(\kappa_0,1)}$.
+Split $s=j+u$ with $j\in\Z$, $u\in[0,1)$. With $v_*=(1/(2B),0)$,
+\[
+Q_{\kappa(x,y)}g=\sum_{j\in\Z}\tau_{(jw/(2B),0)}\int_0^1U_{v_*}(uw)\,F_j(u)\,du,\qquad
+F_j(u)=h_\chi(j+u)\,\tau_{((j+u)/B)(\kappa_0,1)}\,g .
+\]
+The translation $\tau_{(jw/(2B),0)}$ is an isometry for each $w$. The large
+translation $\tau_{((j+u)/B)(\kappa_0,1)}$ depends only on the integration
+variable $u$, so it sits inside $F_j(u)$, which has the frequencies of $g$ and
+$\norm{F_j}_{L^2([0,1];X)}=\norm{h_\chi(j+\cdot)}_{L^2(0,1)}\norm g$. The
+bilinear translation $U_{v_*}(uw)$ acts in the first angle only, and
+$\abs{v_*\cdot(k,n)}=\abs k/(2B)\in[\frac{a_\psi}2H,\frac{b_\psi}2H]$ with
+$H=R/B$. Proposition~\ref{prop:dir} bounds the $j$-th term by
+$C(1+R/B)^{-\varepsilon}\norm{h_\chi(j+\cdot)}_{L^2(0,1)}\norm g$, and
+$\sum_j\norm{h_\chi(j+\cdot)}_{L^2(0,1)}<\infty$ because $h_\chi$ is a
+Schwartz function. So the series converges absolutely in $L^2(I;X)$, and the
+triangle inequality gives the claim.
+\end{proof}
+
+This lemma is the step that handles the degeneracy. Estimating each
+frequency $(k,n)$ separately would lose the whole gain near the fold
+$n+\kappa k=0$. Written as an integral of translations, the cutoff to the fold
+exposes the exact bilinear translation $uw/(2B)$ between the integration
+variable of the cutoff and the output height, and its frequency size
+$R/B=R^{1/8}$ gives decay on the very set where the original mixed derivative
+vanishes.
+
+This completes the proof of Proposition~\ref{prop:pieces}, and hence of
+Theorem~\ref{thm:A}: the low piece costs $CR^{-\eta}$, and the pieces $F_j$
+cost $C(2^jD_\psi R)^{-\eta}$, whose sum over $j$ is $CR^{-\eta}$. \qed
+
+\section{The H\"older estimate}\label{sec:holder}
+
+\begin{proof}[Proof of Corollary~\ref{cor:holder}]
+Write $R_\alpha=\lambda(d_\alpha)$. Since $u_\theta=d_{\theta/2}u_0d_{\theta/2}$,
+we have
+\[
+d_\alpha u_\theta d_{-\alpha}=d_{\theta/2}(d_\alpha u_0d_{-\alpha})d_{\theta/2},\qquad\text{so}\qquad
+S_\theta=R_{\theta/2}S_0R_{\theta/2}=R_\theta S_0=S_0R_\theta,
+\]
+because $S_0$ commutes with every $R_\beta$. Hence
+$\norm{S_\theta-S_{\theta'}}\le\norm{(R_\alpha-\Id)S_0}$ with
+$\alpha=\theta-\theta'$, and we may assume $\abs\alpha\le\pi$.
+
+Let $\phi_0\in C_c^\infty((-2,2))$ equal $1$ on $[-1,1]$ and
+$\psi_1(\sigma)=\phi_0(\sigma/2)-\phi_0(\sigma)$, so that
+$1=\phi_0(m)+\sum_{j\ge0}\psi_1(m/2^j)$ for every integer $m$. Let
+$P_{2^j}=\sum_m\psi_1(m/2^j)\Pi_m$, and let $\widetilde P_j$ be defined in the
+same way from a $\widetilde\psi\in C_c^\infty(\R\setminus\{0\})$ equal to $1$ on
+$\supp\psi_1$. Then $(R_\alpha-\Id)P_{2^j}=(R_\alpha-\Id)\widetilde P_jP_{2^j}$.
+If $\widetilde k_j$ is the kernel of $\widetilde P_j$, then
+$R_\alpha\widetilde P_j=\int\widetilde k_j(\theta-\alpha)R_\theta\,d\theta$, so
+$\norm{(R_\alpha-\Id)\widetilde P_j}\le\norm{\widetilde k_j(\cdot-\alpha)-\widetilde k_j}_{L^1(\T)}\le
+C\min\{1,2^j\abs\alpha\}$. Theorem~\ref{thm:A} with $\psi=\psi_1$ gives
+$\norm{P_{2^j}S_0}\le C2^{-j\eta}$. The low part is
+$\sum_{\abs m\le1}\phi_0(m)\Pi_m$, and $\norm{(R_\alpha-\Id)\Pi_m}\le\abs{m\alpha}$
+since $R_\alpha\Pi_m=e^{im\alpha}\Pi_m$. On functions with finitely many
+frequencies $m$ the decomposition is a finite sum, so
+\[
+\norm{(R_\alpha-\Id)S_0}\le C\abs\alpha+C\sum_{j\ge0}\min\{1,2^j\abs\alpha\}\,2^{-j\eta}\le C'\abs\alpha^\eta ,
+\]
+splitting the sum at $2^j\abs\alpha=1$ and using $0<\eta<1$; the bound extends to
+the whole space by density.
+\end{proof}
+
+\section{The latitude estimate}\label{sec:latitude}
+
+In this section we prove Theorem~\ref{thm:C}. For $\delta_0=0$, with some
+positive exponent, it is Yao's Theorem~5.4 \cite{Yao}; Yao proves it with his
+parabolic partition
+\cite[Lemma~4.4]{Yao} and his theorem on averages over curves with rotational
+curvature \cite[Theorem~4.6]{Yao}. The proof below is different and short. It
+uses only Proposition~\ref{prop:dir}, hence from \cite{Yao} only Lemma~2.3 and
+Corollary~3.6. The geometric point is that on $S^2$, in height and azimuth
+coordinates, the latitude operator has no fold: the mixed derivative of the
+azimuthal shift is positive (Lemma~\ref{lem:latkernel}), and the poles and
+tangencies can be avoided by choosing a polar axis for each pair of small caps.
+
+Throughout this section $X_1=L^2(\T;E)$ with the probability Haar measure,
+$(\tau_ag)(\phi)=g(\phi+a)$ for $a\in\R$, and a \emph{trigonometric
+polynomial} in $X_1$ is a finite sum $\sum_mc_me^{im\phi}$ with $c_m\in E$.
+For $N\ge1$ let $X_{1,N}\subseteq X_1$ be the closed subspace of the
+trigonometric polynomials with frequencies in $\{N\le\abs m\le4N\}$. On
+$X_{1,N}$ the derivative $\partial_\phi$ is bounded, with norm at most $C_1N$,
+by Lemma~\ref{lem:mult}(ii) applied to functions of the first angle only.
+
+\begin{lemma}[one angle]\label{lem:oneangle}
+Let $0<a_0<b_0$. There is $C$ depending only on $p,M,a_0,b_0$ such that for
+every $E\in\cls$, $v\in\R$, $H>0$ and every $F\in L^2([0,1];X_1)$ with values
+in trigonometric polynomials whose frequencies $m$ all satisfy
+$a_0H\le\abs{vm}\le b_0H$,
+\[
+\Bigl\|\int_0^1\tau_{uwv}F(u)\,du\Bigr\|_{L^2([0,1]_w;X_1)}\le C(1+H)^{-\varepsilon}\norm F_{L^2([0,1];X_1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Identify $X_1$ isometrically with the closed subspace of $X=L^2(\T^2;E)$ of
+the functions of the first angle only. Then $\tau_{uwv}$ is $U_{(v,0)}(uw)$,
+the frequencies become $(m,0)$, and $(v,0)\cdot(m,0)=vm$. Apply
+Proposition~\ref{prop:dir}.
+\end{proof}
+
+\subsection{Coordinates and the kernel}
+For $\abs s<1$ put $r_s=\sqrt{1-s^2}$ and
+\[
+x(s,\phi)=(r_s\cos\phi,\,r_s\sin\phi,\,s).
+\]
+The coordinate vectors are orthogonal
+with lengths $1/r_s$ and $r_s$, so the normalized area of $S^2$ is
+$\frac12\,ds\,\frac{d\phi}{2\pi}$. For a function $f$ on $S^2$ supported in
+$\{\abs{x_3}\le\rho\}$ with $\rho<1$ we therefore have
+\[
+\norm f_{L^2(S^2;E)}=2^{-1/2}\norm{f\circ x}_{L^2([-\rho,\rho];X_1)} .
+\]
+
+Fix $\abs s<1$, $\abs\delta<1$ and $x=x(s,\phi)$. The vectors
+$e_1=(-s\cos\phi,-s\sin\phi,r_s)$ and $e_2=(-\sin\phi,\cos\phi,0)$ form an
+orthonormal basis of $x^\perp$, and
+$y(\theta)=\delta x+\sqrt{1-\delta^2}\,(e_1\cos\theta+e_2\sin\theta)$ is a
+constant-speed parametrization of the circle $\{y:\ip xy=\delta\}$, so the
+normalized arc length is $d\theta/2\pi$. The height of $y(\theta)$ is
+$t=\delta s+\sqrt{1-\delta^2}\,r_s\cos\theta$, which runs between
+$t_\pm=\delta s\pm\sqrt{1-\delta^2}\,r_s$. Put
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q&=1-\delta^2-s^2-t^2+2\delta st=(1-s^2)(1-t^2)-(\delta-st)^2\\
+&=(1-\delta^2)(1-s^2)-(t-\delta s)^2=(t_+-t)(t-t_-).
+\end{aligned}
+\end{equation}
+Then $(dt/d\theta)^2=(1-\delta^2)r_s^2\sin^2\theta=Q$. For $t_-<t<t_+$ the
+azimuth $\phi_y$ of $y$ satisfies, by the scalar products of $y$ with $x$ and
+$e_2$, $\cos(\phi_y-\phi)=(\delta-st)/(r_sr_t)$ and
+$r_t\sin(\phi_y-\phi)=\sqrt{1-\delta^2}\sin\theta$; the two values of
+$\theta$ with height $t$ have opposite signs of $\sin\theta$.
+
+\begin{lemma}[the latitude kernel]\label{lem:latkernel}
+For $Q>0$ let
+$\Theta(s,t;\delta)=\arccos\bigl((\delta-st)/(r_sr_t)\bigr)\in(0,\pi)$ and
+$k(s,t;\delta)=1/(2\pi\sqrt Q)$. For continuous $f$ on $S^2$,
+with $\Theta=\Theta(s,t;\delta)$,
+\[
+(T_\delta f)(x(s,\phi))=\sum_{\sigma=\pm1}\int_{t_-}^{t_+}k(s,t;\delta)\,f\bigl(x(t,\phi+\sigma\Theta)\bigr)\,dt .
+\]
+Moreover
+\[
+\partial_t\Theta=\frac{s-\delta t}{(1-t^2)\sqrt Q},\qquad
+\partial_\delta\Theta=-\frac1{\sqrt Q},\qquad
+\partial_s\partial_t\Theta=\frac{1-\delta^2}{Q^{3/2}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The kernel formula is the change of variables $\theta\mapsto t$ on
+$(0,\pi)$ and on $(\pi,2\pi)$, where $\phi_y=\phi+\Theta$ and $\phi_y=\phi-\Theta$
+respectively, with $\abs{dt/d\theta}=\sqrt Q$. With
+$c=(\delta-st)/(r_sr_t)$ we have $1-c^2=Q/(r_s^2r_t^2)$ by \eqref{eq:Q},
+$\partial_tc=(\delta t-s)/(r_sr_t^3)$ and $\partial_\delta c=1/(r_sr_t)$, which give
+the first two derivatives. Since $\partial_sQ=-2(s-\delta t)$,
+\[
+\partial_s\partial_t\Theta=\frac{Q+(s-\delta t)^2}{(1-t^2)Q^{3/2}}=\frac{1-\delta^2}{Q^{3/2}}
+\]
+by the last but one form of $Q$ in \eqref{eq:Q} with $s$ and $t$ exchanged.
+\end{proof}
+
+\subsection{Caps}
+Let $\rho=\frac18$ and $I=[-\rho,\rho]$. For $\abs\delta\le\frac34$ and
+$s,t\in I$, \eqref{eq:Q} gives
+\begin{equation}\label{eq:Qbound}
+1\ge Q\ge(1-\delta^2)(1-s^2)-(\abs t+\abs\delta\abs s)^2\ge\tfrac7{16}\cdot\tfrac{63}{64}-\bigl(\tfrac7{32}\bigr)^2=\tfrac{49}{128}.
+\end{equation}
+Hence $t_-<t<t_+$ for all $s,t\in I$; the functions $\Theta$, $k$ are smooth
+on a neighbourhood of the compact set $\{(s,t,\delta):s,t\in I,\ \abs\delta\le\frac34\}$,
+so all their derivatives are bounded there; and
+\begin{equation}\label{eq:thetast}
+\tfrac7{16}\le\partial_s\partial_t\Theta\le(128/49)^{3/2}<8 .
+\end{equation}
+Choose finitely many points $c_1,\dots,c_L\in S^2$ such that the balls of
+radius $\rho/2$ around them cover $S^2$, and put
+$\chi_i(x)=(\rho-\abs{x-c_i})_+/\sum_l(\rho-\abs{x-c_l})_+$, a continuous
+partition of unity with $\chi_i$ supported in $\{\abs{x-c_i}\le\rho\}$. For a
+pair $(i,j)$ choose a unit vector $n_{ij}$ orthogonal to $c_i$ and $c_j$. On
+the supports, $\abs{\ip x{n_{ij}}}=\abs{\ip{x-c_i}{n_{ij}}}\le\rho$ and
+likewise for $c_j$. So in coordinates $x(s,\phi)$ with polar axis $n_{ij}$
+(a rotation, which commutes with $T_\delta$), both $\chi_i$ and $\chi_j$ are
+supported in heights in $I$, and by Lemma~\ref{lem:latkernel} and density of
+continuous functions,
+\begin{equation}\label{eq:capterm}
+\chi_iT_\delta(\chi_jf)=\chi_i\sum_{\sigma=\pm1}\mathcal A^\sigma_{\delta,k}(\chi_jf)\qquad(\abs\delta\le\tfrac34),
+\end{equation}
+where for a bounded function $b$ on $I^2$ we write
+\[
+(\mathcal A^\sigma_{\delta,b}F)(s)=\int_Ib(s,t)\,\tau_{\sigma\Theta(s,t;\delta)}F(t)\,dt\qquad(F\in L^2(I;X_1),\ s\in I).
+\]
+By Minkowski's inequality,
+$\norm{\mathcal A^\sigma_{\delta,b}}_{L^2(I;X_1)}\le\abs I\,\norm b_\infty$.
+
+\subsection{One frequency band}
+
+\begin{lemma}\label{lem:band}
+Let $\sigma=\pm1$, $\abs\delta\le\frac34$, $b\in C^1(I^2)$ and
+$\mathsf B=\norm b_\infty+\norm{\partial_tb}_\infty$. There is $C$, depending
+only on $p,M$, such that for $N\ge1$ and every $F\in L^2(I;X_{1,N})$,
+\[
+\norm{\mathcal A^\sigma_{\delta,b}F}_{L^2(I;X_1)}\le C\,\mathsf B\,N^{-\varepsilon/2}\norm F_{L^2(I;X_1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Phi=\sigma\Theta(\cdot,\cdot;\delta)$ and $I=[s_-,s_+]$. Split $I$ into
+$\lceil\sqrt N\rceil$ intervals of length $r=\abs I/\lceil\sqrt N\rceil$, so
+that $Nr^2\le\abs I^2$, $r\le\abs I$ and $Nr\ge\abs I\sqrt N/2$. Fix one of
+them, $J=[c,c+r]$, and put $q(s)=\partial_t\Phi(s,c)$. By \eqref{eq:thetast},
+$q'=\sigma\,\partial_s\partial_t\Theta$ has the sign $\sigma$ and
+$\frac7{16}\le\abs{q'}\le8$. Hence $L=q(s_+)-q(s_-)$ satisfies
+$\frac7{16}\abs I\le\abs L\le8\abs I$, and $w(s)=(q(s)-q(s_-))/L$ is an
+increasing $C^1$ bijection of $I$ onto $[0,1]$ with
+$0<ds/dw=\abs L/\abs{q'(s)}\le\frac{32}7$.
+
+\emph{The linearized operator.} For $c\le z\le c+r$ let
+$G_z(s)=\int_c^z\tau_{(t-c)q(s)}F(t)\,dt$. With $t=c+ru$ and
+$(t-c)q(s)=ruq(s_-)+rLuw(s)$,
+\[
+G_z(s)=r\int_0^1\tau_{rLuw(s)}F_z(u)\,du,\qquad
+F_z(u)=\mathbf 1_{\{c+ru\le z\}}\tau_{ruq(s_-)}F(c+ru),
+\]
+and $F_z$ takes values in $X_{1,N}$, with
+$\norm{F_z}_{L^2([0,1];X_1)}\le r^{-1/2}\norm F_{L^2(J;X_1)}$. Lemma~\ref{lem:oneangle}
+with $v=rL$, $H=Nr\abs L$, $a_0=1$, $b_0=4$, and the change of variables
+$s\mapsto w$, give, for every $z$,
+\begin{equation}\label{eq:Gz}
+\norm{G_z}_{L^2(I;X_1)}\le\bigl(\tfrac{32}7\bigr)^{1/2}rC\,(Nr\abs L)^{-\varepsilon}r^{-1/2}\norm F_{L^2(J;X_1)}\le C\,r^{1/2}(Nr)^{-\varepsilon}\norm F_{L^2(J;X_1)} .
+\end{equation}
+
+\emph{The remainder.} Let
+$\mathcal R(s,t)=\Phi(s,t)-\Phi(s,c)-(t-c)q(s)$. Then
+$\abs{\partial_t\mathcal R(s,t)}=\abs{\partial_t\Phi(s,t)-\partial_t\Phi(s,c)}\le C\abs{t-c}\le Cr$
+on $J$, because $\partial_t^2\Theta$ is bounded. For $s\in I$ and $t\in J$ let
+$V_s(t)=b(s,t)\tau_{\mathcal R(s,t)}$, an operator on $X_{1,N}$. On
+$X_{1,N}$ the map $t\mapsto V_s(t)$ is $C^1$ in the operator norm, with
+$V_s'(t)=\partial_tb\,\tau_{\mathcal R}+b\,\partial_t\mathcal R\,\tau_{\mathcal R}\partial_\phi$, so
+\begin{equation}\label{eq:Vbounds}
+\norm{V_s(t)}\le\mathsf B,\qquad\norm{V_s'(t)}\le C\mathsf B(1+Nr)\qquad\text{on }X_{1,N}.
+\end{equation}
+Since $\tau_{\Phi(s,t)}=\tau_{\Phi(s,c)}\tau_{(t-c)q(s)}\tau_{\mathcal R(s,t)}$ and
+$V_s(t)=V_s(c+r)-\int_t^{c+r}V_s'(z)\,dz$, Fubini's theorem gives
+\[
+\mathcal A^\sigma_{\delta,b}(\mathbf 1_JF)(s)=\tau_{\Phi(s,c)}\Bigl[V_s(c+r)G_{c+r}(s)-\int_c^{c+r}V_s'(z)G_z(s)\,dz\Bigr].
+\]
+Here all vectors lie in $X_{1,N}$, on which the operators are bounded.
+If $F(t)=\sum_mc_m(t)e^{im\phi}$ (with $N\le\abs m\le4N$), then the map
+$(s,z)\mapsto G_z(s)$ is continuous, so the integrals are well defined. By
+\eqref{eq:Gz}, \eqref{eq:Vbounds} and Minkowski's inequality,
+\[
+\begin{aligned}
+\norm{\mathcal A^\sigma_{\delta,b}(\mathbf 1_JF)}_{L^2(I;X_1)}&\le C\mathsf B\,(1+r+Nr^2)\,r^{1/2}(Nr)^{-\varepsilon}\norm F_{L^2(J;X_1)}\\
+&\le C\mathsf B\,N^{-\varepsilon/2}r^{1/2}\norm F_{L^2(J;X_1)} .
+\end{aligned}
+\]
+Finally $\sum_Jr^{1/2}\norm F_{L^2(J;X_1)}\le\abs I^{1/2}\norm F_{L^2(I;X_1)}$ by
+the Cauchy--Schwarz inequality.
+\end{proof}
+
+The step that costs half of the exponent is the choice $r\approx N^{-1/2}$:
+the variation of the remainder costs $Nr^2$, and keeping it bounded leaves the
+frequency size $Nr\approx\sqrt N$ in \eqref{eq:Gz}.
+
+\subsection{Proof of Theorem~\ref{thm:C}}
+Put $\beta=\varepsilon/2$; recall $\varepsilon\le\frac12$ (Remark~\ref{rem:scalar}).
+Let $\abs\delta,\abs{\delta_0}\le\frac34$ and $h=\abs{\delta-\delta_0}\le1$.
+On $I^2$, uniformly in $\abs\delta\le\frac34$, the functions
+\[
+k=\frac1{2\pi\sqrt Q},\qquad\partial_\delta k=\frac{\delta-st}{2\pi Q^{3/2}},\qquad
+\sigma k\,\partial_\delta\Theta=-\frac{\sigma}{2\pi Q}
+\]
+are smooth with bounded $\mathsf B$, by \eqref{eq:Qbound}. For $F$ with values in
+trigonometric polynomials with frequencies in a finite set, differentiation
+under the integral gives
+\[
+\partial_\delta\mathcal A^\sigma_{\delta,k}F=\mathcal A^\sigma_{\delta,\partial_\delta k}F+\mathcal A^\sigma_{\delta,\sigma k\partial_\delta\Theta}\,\partial_\phi F .
+\]
+If $F$ takes values in $X_{1,N}$, Lemma~\ref{lem:band} and
+$\norm{\partial_\phi}\le C_1N$ on $X_{1,N}$ give
+$\norm{\partial_\delta\mathcal A^\sigma_{\delta,k}F}\le CN^{1-\beta}\norm F$; integrating
+in $\delta$, and using Lemma~\ref{lem:band} at $\delta$ and at $\delta_0$, we get
+\begin{equation}\label{eq:bandiff}
+\norm{(\mathcal A^\sigma_{\delta,k}-\mathcal A^\sigma_{\delta_0,k})F}\le CN^{-\beta}\min\{1,hN\}\norm F .
+\end{equation}
+If $F$ takes values in the trigonometric polynomials with frequencies
+$\abs m\le1$, the bound $\abs I\norm b_\infty$ for each term of the derivative
+gives $\norm{(\mathcal A^\sigma_{\delta,k}-\mathcal A^\sigma_{\delta_0,k})F}\le Ch\norm F$.
+
+Let $\eta_0\in C_c^\infty((-2,2))$ equal $1$ on $[-1,1]$ and
+$P_K=\eta_0(D_\phi/K)$ on $X_1$ (the multiplier
+$e^{im\phi}\mapsto\eta_0(m/K)e^{im\phi}$), so that $\norm{P_K}\le\norm{h_{\eta_0}}_1$
+by Lemma~\ref{lem:mult}(i). The range of $P_1$ has frequencies $\abs m\le1$,
+and that of $P_{2^{j+1}}-P_{2^j}$ has frequencies $2^j<\abs m<4\cdot2^j$, so lies
+in $X_{1,2^j}$. These multipliers commute with every
+$\mathcal A^\sigma_{\delta,b}$, since translations in $\phi$ do. For $F$ with
+values in trigonometric polynomials with frequencies in a finite set,
+$F=P_1F+\sum_{0\le j<j_0}(P_{2^{j+1}}-P_{2^j})F$ for $j_0$ large, and therefore
+\[
+\norm{(\mathcal A^\sigma_{\delta,k}-\mathcal A^\sigma_{\delta_0,k})F}\le C\Bigl(h+\sum_{j\ge0}2^{-j\beta}\min\{1,h2^j\}\Bigr)\norm F\le C'h^\beta\norm F ,
+\]
+splitting the sum at $2^j\approx1/h$ and using $0<\beta<1$, $0<h\le1$. Such $F$
+are dense in $L^2(I;X_1)$ (Fej\'er means in $\phi$), and the operators are
+bounded, so the bound holds on $L^2(I;X_1)$.
+
+By \eqref{eq:capterm}, applied in the coordinates of each pair $(i,j)$, and
+since the factors $2^{\pm1/2}$ between the norms of $L^2(S^2;E)$ and
+$L^2(I;X_1)$ cancel,
+\[
+\norm{T_\delta-T_{\delta_0}}_{L^2(S^2;E)}\le\sum_{i,j}\ \sum_{\sigma=\pm1}\norm{\mathcal A^\sigma_{\delta,k}-\mathcal A^\sigma_{\delta_0,k}}_{L^2(I;X_1)}\le C\,h^\beta ,
+\]
+for $\abs\delta,\abs{\delta_0}\le\frac34$ and $h\le1$; the number of pairs depends
+only on $\rho$. With $\delta_0=0$ this is Theorem~\ref{thm:C} for
+$\abs\delta\le\frac34$; for $\abs\delta>\frac34$ use
+$\norm{T_\delta-T_0}\le2\le2(4/3)^\beta\abs\delta^\beta$. For the other base
+points, if $\abs{\delta_0}\le\frac12$ and $\abs{\delta-\delta_0}\le\frac14$ then
+$\abs\delta\le\frac34$ and the bound above applies; if
+$\abs{\delta-\delta_0}>\frac14$ then $\norm{T_\delta-T_{\delta_0}}\le2\le2\cdot4^\beta\abs{\delta-\delta_0}^\beta$.
+So Theorem~\ref{thm:C} holds with the constant $\max\{C,2\cdot4^\beta\}$. \qed
+
+\begin{remark}[no decay for $\ell^1$; the exponent]\label{rem:latl1}
+For $E=\ell^1$ and $\delta\ne0$ the norm of $T_\delta-T_0$ is $2$: take a
+continuous partition of unity $(\psi_j)$ of $S^2$ with supports of diameter
+less than $\abs\delta$ and $f=\sum_j\psi_je_j$; if $\ip xy=\delta$ and
+$\ip x{y'}=0$ then $\abs{y-y'}\ge\abs\delta$, so $(T_\delta f)(x)$ and
+$(T_0f)(x)$ have disjoint supports, nonnegative entries and entry sums one. In
+the proof, the type of $E$ enters only through Lemma~\ref{lem:oneangle}. For
+$E=\C$, where Proposition~\ref{prop:dir} holds with the exponent $\frac12$ (by
+Plancherel), the proof gives the exponent $\frac14$; with the constants of
+Theorem~\ref{thm:A} it gives $\varepsilon/2\le\frac14$. The sharp exponent is
+$\frac12$ (Legendre polynomials).
+\end{remark}
+
+\section{Groups and lattices}\label{sec:groups}
+
+\subsection{De la Salle's criterion}
+
+\begin{definition}[{de la Salle \cite[Definition~1.2 and before Theorem~1.4]{dlS19}}]\label{def:star}
+A \emph{length function} on a locally compact group $G$ is a function
+$\ell:G\to[0,\infty)$ that is bounded on compact sets, symmetric and
+subadditive. A \emph{two-step representation} is
+$(X_0,X_1,X_2,\pi_0,\pi_1)$ with Banach spaces $X_i$ and strongly continuous
+maps $\pi_i:G\to B(X_i,X_{i+1})$ such that
+$\pi_1(gg')\pi_0(g'')=\pi_1(g)\pi_0(g'g'')$; then
+$\pi(gg')=\pi_1(g)\pi_0(g')$ is well defined. For a class $\mathcal E$ of
+Banach spaces, $(G,\ell)$ has property $(*_{\mathcal E})$ if there are
+$s,t,C>0$ and probability measures $m_n$ supported in $\{\ell\le n\}$ such
+that for every two-step representation with $X_1\in\mathcal E$ and
+$\norm{\pi_i(g)}\le L e^{s\ell(g)}$ ($i=0,1$, $g\in G$) there is
+$P\in B(X_0,X_2)$ with $\norm{\pi(m_n)-P}\le CL^2e^{-tn}$ and
+$\lim_n\norm{\pi(\delta_gm_n\delta_{g'})-\pi(m_n)}=0$ for all $g,g'\in G$.
+$G$ has $(*_{\mathcal E})$ if $(G,\ell)$ has it for every length function
+$\ell$. (We follow the conventions of \cite{dlS19}: the measures are Borel
+probability measures, and $n$ runs over the integers for which
+$\{\ell\le n\}$ is not empty.)
+\end{definition}
+
+Property $(*_{\mathcal E})$ implies strong Banach property $(T)$ with
+respect to $\mathcal E$ in the sense of \cite[Definition~1.1]{dlS16},
+\cite[Definition~1.1]{Yao} (take $X_0=X_1=X_2$ and $\pi_0=\pi_1$ a
+representation) \cite[Theorems~1.5 and~5.11]{dlS19}.
+
+For $n\ge2$ and $\delta\in[-1,1]$ let $T^{(n)}_\delta$ average a function on
+the sphere $S^n\subset\R^{n+1}$ over $\{y:\ip xy=\delta\}$; write
+$T_\delta=T^{(2)}_\delta$.
+
+\begin{theorem}[{de la Salle \cite[Theorem~1.5]{dlS19}}]\label{thm:dlS}
+Let $G$ be a connected simple Lie group with Lie algebra $\mathfrak g$, let
+$\Gamma\subset G$ be a lattice, and let $\mathcal E$ be a class of Banach
+spaces. Then $G$ and $\Gamma$ have $(*_{\mathcal E})$ if one of the following
+holds.
+\begin{enumerate}
+\item $\mathfrak g$ contains a subalgebra isomorphic to $\mathfrak{sp}_4$, and
+there are $\alpha\in(0,1]$ and $C>0$ such that for every $X\in\mathcal E$:
+$\norm{S_\theta-S_{\pi/4}}_{B(L^2(\SU(2);X))}\le C\abs{\theta-\frac\pi4}^{\alpha/4}$ for
+$\theta\in[0,2\pi]$ \textup{(1.3)}, and
+$\norm{T_\delta-T_0}_{B(L^2(S^2;X))}\le C\abs\delta^{\alpha/2}$ for $\delta\in[-1,1]$
+\textup{(1.4)}.
+\item $\mathfrak g$ contains a subalgebra isomorphic to $\mathfrak{sl}_{3n-3}$,
+$n\ge2$, and there are $\alpha\in(0,1]$ and $C>0$ such that for every
+$X\in\mathcal E$:
+$\norm{T^{(n)}_\delta-T^{(n)}_0}_{B(L^2(S^n;X))}\le C\abs\delta^{\alpha/2}$ for
+$\delta\in[-1,1]$ \textup{(1.5)}.
+\end{enumerate}
+\end{theorem}
+
+\cite[Theorem~5.11]{dlS19} is the version for finite products of higher
+rank groups. Three features of the proof matter here. (i) For lattices, the
+class must be stable under $X\mapsto L^2(\Omega,\mu;X)$
+\cite[Remark~5.5 and before Theorem~5.11]{dlS19}. (ii) In the proof of
+\cite[Theorem~5.4]{dlS19}, right invariance is obtained ``by symmetry'' from
+the dual maps $\pi(g^{-1})^*$, whose middle space is $X_1^*$. We therefore
+apply the theorem to a class that is stable under both operations. (iii) The
+same step gives right invariance for the reflected measures; it gives the
+statement of \cite{dlS19} when the measures are symmetric.
+Remark~\ref{rem:sym} shows that this is no restriction.
+
+\begin{definition}\label{def:D}
+For $C\ge1$, $\eta\in(0,1)$ and $\alpha_1\in(0,\frac12]$ let
+$\Dcl=\Dcl(C,\eta,\alpha_1)$ be the class of complex Banach spaces $X$ such
+that, on $L^2(\SU(2);X)$ and $L^2(S^2;X)$ respectively,
+\[
+\norm{S_\theta-S_{\theta'}}\le C\,d_\T(\theta,\theta')^\eta\quad(\theta,\theta'\in\T),
+\qquad
+\norm{T_\delta-T_0}\le C\abs\delta^{\alpha_1}\quad(\delta\in[-1,1]).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:D}
+(i) For $1<p\le2$ and $1\le M<\infty$ there are $C,\eta,\alpha_1$ with
+$\cls\subseteq\Dcl(C,\eta,\alpha_1)$.
+(ii) Each class $\Dcl(C,\eta,\alpha_1)$ is stable under closed subspaces,
+under $X\mapsto L^2(\Omega,\mu;X)$ for every measure space, and under
+$X\mapsto X^*$.
+(iii) Each class $\Dcl(C,\eta,\alpha_1)$ has uniformly nontrivial type: there
+are $p_0\in(1,2]$ and $M_0<\infty$ with $\Dcl(C,\eta,\alpha_1)\subseteq\mathcal C_{p_0,M_0}$.
+\end{lemma}
+
+\begin{proof}
+(i) The first bound is Corollary~\ref{cor:holder}. The second is
+Theorem~\ref{thm:C} with $\delta_0=0$ and $\alpha_1=\varepsilon/2\le\frac14$.
+(Yao first proved a bound of this form, with his own exponent,
+\cite[Theorem~5.4]{Yao}; his $T_\delta$ is the same latitude average.)
+
+(ii) Subspaces: $L^2(K;Y)$ is an invariant closed subspace of $L^2(K;X)$ for
+$Y\subseteq X$. Bochner $L^2$: the spaces $L^2(K;L^2(\Omega;X))$ and
+$L^2(\Omega;L^2(K;X))$ are identified isometrically by Fubini (check the norms
+on finite sums of functions $a(k)b(\omega)x$, which are dense in both), and
+under this identification the operators act fiberwise, with the same norm
+bounds. Duals: let $K$ be a compact
+group with probability Haar measure and $\mu$ a probability measure on $K$.
+For $f\in L^2(K;X)$ and $g\in L^2(K;X^*)$, Fubini and the invariance of Haar
+measure give
+$\int\ip{f(x)}{(\lambda(\mu)g)(x)}\,dx=\int\ip{(\lambda(\check\mu)f)(x)}{g(x)}\,dx$, where
+$\check\mu$ is the image of $\mu$ under inversion. Since $L^2(K;X^*)$ embeds
+isometrically into $L^2(K;X)^*$ (check on simple functions, using almost
+norming vectors on each level set; no Radon--Nikodym property is needed), we
+get
+$\norm{(\lambda(\mu)-\lambda(\nu))\otimes\Id_{X^*}}\le\norm{(\lambda(\check\mu)-\lambda(\check\nu))\otimes\Id_X}$.
+For the circle measure $\mu_\theta$ of $S_\theta$,
+$u_\theta^{-1}=d_{\pi/2}u_{-\theta}d_{-\pi/2}$, so $\check\mu_\theta=\mu_{-\theta}$,
+and the bound for all pairs $\theta,\theta'$ passes to $X^*$. The same argument
+applies to $T_\delta$ on $S^2$: it is its own transpose, because the
+rotation-invariant probability measure on $\{(x,y):\ip xy=\delta\}$ is
+symmetric under $(x,y)\mapsto(y,x)$.
+
+(iii) The class $\Dcl=\Dcl(C,\eta,\alpha_1)$ is stable under countable
+$\ell^2$-direct sums, because
+\[
+L^2\bigl(K;\bigl(\textstyle\bigoplus_kX_k\bigr)_{\ell^2}\bigr)=\bigl(\textstyle\bigoplus_kL^2(K;X_k)\bigr)_{\ell^2}
+\]
+and the operators act coordinatewise. Suppose that (iii) fails. Then for every
+$k\ge1$ there is $X_k\in\Dcl$ with $T_{1+1/k}(X_k)>k$. Put
+$Y=(\bigoplus_kX_k)_{\ell^2}\in\Dcl$. If $Y$ had type $p>1$, then
+$T_{1+1/k}(X_k)\le T_{1+1/k}(Y)\le T_p(Y)$ whenever $1+1/k\le p$, which is false
+for large $k$. So $Y$ has no nontrivial type, and by the theorem of Maurey
+and Pisier \cite{MP} the spaces $\ell^1_n$ are uniformly finitely
+representable in $Y$: for all $n$ and $\epsilon>0$ there is a linear map $u$
+from $\ell^1_n$ into $Y$ with $\norm x\le\norm{ux}\le(1+\epsilon)\norm x$. Hence, for
+$0<\theta\le\pi$,
+\[
+\norm{(S_\theta-S_0)\otimes\Id_{\ell^1_n}}\le(1+\epsilon)\norm{(S_\theta-S_0)\otimes\Id_Y}\le(1+\epsilon)C\theta^\eta .
+\]
+On the other hand
+$\sup_n\norm{(S_\theta-S_0)\otimes\Id_{\ell^1_n}}=2$. Indeed $S_\theta-S_0$ is
+convolution by $\mu=\mu_\theta-\mu_0$, and $\mu_\theta$, $\mu_0$ are probability
+measures carried by disjoint circles, so $\mu$ has total variation $2$. For a
+finite Borel partition $\mathcal P$ of $K=\SU(2)$ let
+$f_{\mathcal P}(x)=(1_A(x))_{A\in\mathcal P}$, a unit vector of
+$L^2(K;\ell^1_{\abs{\mathcal P}})$. Then
+\[
+\norm{(\lambda(\mu)f_{\mathcal P})(x)}_{\ell^1}=\sum_{A\in\mathcal P}\abs{\mu(xA^{-1})},
+\]
+and for partitions of mesh tending to $0$ this tends to the total variation of
+$\mu$ for every $x$ (test against continuous functions of norm at most one,
+which are uniformly close to functions constant on the cells); dominated
+convergence gives the claim. For small $\theta$ this contradicts the display.
+\end{proof}
+
+\begin{lemma}[quotients]\label{lem:quot}
+Let $q:\widetilde G\to G$ be a continuous surjective homomorphism of locally
+compact groups, $\ell$ a length function on $G$, and $\mathcal E$ a class of
+Banach spaces. If $(\widetilde G,\ell\circ q)$ has $(*_{\mathcal E})$, then
+$(G,\ell)$ has $(*_{\mathcal E})$, with the image measures $q_*m_n$.
+\end{lemma}
+
+\begin{proof}
+$\ell\circ q$ is a length function. A two-step representation of $G$
+composed with $q$ is one of $\widetilde G$ with the same bounds,
+$\pi(q_*m_n)=(\pi\circ q)(m_n)$, $q_*m_n$ is carried by $\{\ell\le n\}$ (and if
+$m_n$ has compact support, then the support of $q_*m_n$ is the compact set
+$q(\supp m_n)\subseteq\{\ell\le n\}$), and
+$\delta_gq_*m_n\delta_{g'}=q_*(\delta_{\tilde g}m_n\delta_{\tilde g'})$ for lifts
+$\tilde g,\tilde g'$.
+\end{proof}
+
+\begin{remark}[the center of $\widetilde{\Sp}_4(\R)$]\label{rem:center}
+The center of the universal cover $\widetilde{\Sp}_4(\R)$ is
+$\Z\times\Z/2$, not a cyclic group. Indeed the maximal compact subgroup of
+$\Sp_4(\R)$ is $U(2)$, whose universal cover $\SU(2)\times\R$ maps onto it by
+$(A,t)\mapsto e^{it}A$; the kernel is $\{((-1)^kI,k\pi):k\in\Z\}\cong\Z$, and
+the preimage of the center $\{\pm I\}$ of $\Sp_4(\R)$ is
+$\{(\pm I,k\pi):k\in\Z\}\cong\Z\times\Z/2$, which is the center of
+$\widetilde{\Sp}_4(\R)$ because a lift of a central element of a connected
+group is central. For example $\widetilde{\Sp}_4(\R)/\langle(-I,0)\rangle$ has
+infinite center, so it is not a finite extension of the adjoint group. The
+proof of \cite[Lemma~6.5]{dLdlS15} states that the center is cyclic and that
+quotients by its nontrivial subgroups are finite extensions of the adjoint
+group; the conclusion of that lemma is still right, because every connected
+Lie group with Lie algebra $\mathfrak{sp}_4(\R)$ is a quotient of
+$\widetilde{\Sp}_4(\R)$ by a discrete central subgroup, and
+Lemma~\ref{lem:quot} transfers $(*_{\mathcal E})$ from $\widetilde{\Sp}_4(\R)$ to
+every such quotient, whatever its center.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+Fix $p$ and $M$, and take $C,\eta,\alpha_1$ from Lemma~\ref{lem:D}(i). Put
+$\Dcl=\Dcl(C,\eta,\alpha_1)$, so that $\Dcl\supseteq\cls$, and
+$\alpha=\min\{1,4\eta,2\alpha_1\}$. For $X\in\Dcl$: if $\abs{\theta-\frac\pi4}\le1$ then
+\[
+\norm{S_\theta-S_{\pi/4}}\le C\abs{\theta-\tfrac\pi4}^\eta\le C\abs{\theta-\tfrac\pi4}^{\alpha/4},
+\]
+and otherwise the left side is at most $2\le2\abs{\theta-\frac\pi4}^{\alpha/4}$;
+this is (1.3) with the constant $\max\{C,2\}$. Since $\alpha/2\le\alpha_1$, the latitude bound gives (1.4), and,
+with $n=2$, (1.5). The Lie algebra of $G$ contains $\mathfrak{sp}_4(\R)$ or
+$\mathfrak{sl}_3(\R)$ (see \cite[Proposition~I.1.6.2]{Margulis} and
+\cite[Introduction]{dlS19}).
+So Theorem~\ref{thm:dlS} applies to the class $\Dcl$, which by
+Lemma~\ref{lem:D}(ii) has the stability properties (i) and (ii) used in its
+proof, and $G$ and $\Gamma$ have $(*_\Dcl)$, hence $(*_{\cls})$. The product
+case is the second case of \cite[Theorem~5.11]{dlS19}, applied to $\Dcl$ in the
+same way; its conditions concern only the real factors. By
+Lemma~\ref{lem:D}(iii) the class $\Dcl$ also has uniformly nontrivial type, so
+the first case of that theorem (products without real factors) applies to
+$\Dcl$ as well. Finally, every class of
+uniformly nontrivial type is contained in some $\cls$. \qed
+
+We state Theorem~\ref{thm:B} for complex Banach spaces, as \cite{Yao}
+does. Real spaces can be reduced to complex ones by complexification
+(inside $L^2(\T;X)$, which keeps the type constant); we do not write this
+out.
+
+\begin{remark}[what Theorem~\ref{thm:B} rests on]\label{rem:rests}
+(1) From the preprint \cite{Yao} only Lemma~2.3 and Corollary~3.6 (through
+estimate~(10) in the proof of its Theorem~3.7) are used: for
+Theorem~\ref{thm:A} and for the latitude bound, which is
+Theorem~\ref{thm:C}. Yao's Sections~4 and~5, in particular his Theorem~5.4,
+are not used. (2) For groups containing $\mathfrak{sp}_4$ but not
+$\mathfrak{sl}_3$, Theorem~\ref{thm:dlS} rests on the building blocks
+$\Sp_4(\R)$ and $\widetilde{\Sp}_4(\R)$, for which \cite[Section~3.3]{dlS19}
+says that the two-step version of the arguments of \cite{dLdlS15} works and
+leaves the details to the reader. The one-space versions are in
+\cite{dLdlS15}: Theorems~4.2 and~5.1 are stated there for spaces that satisfy
+its conditions (4) and (5), which are our two bounds; Propositions~6.2
+and~6.3 are stated for the class of that paper, and their proofs use these
+theorems. We have not written out the two-step details. (3) The reduction from a general $G$
+to a closed subgroup locally isomorphic to $\SL_3(\R)$ or $\Sp_4(\R)$ is
+\cite[Section~4, Remark~4.2]{dlS19} and \cite[Section~6.2]{dLdlS15}, with
+Remark~\ref{rem:center} for the center.
+\end{remark}
+
+\subsection{Which groups are new}
+
+\begin{proposition}\label{prop:scope}
+Let $\mathfrak g$ be a simple real Lie algebra of real rank two whose
+restricted root system is of type $B_2=C_2$ or $BC_2$. Then $\mathfrak g$
+contains no subalgebra isomorphic to $\mathfrak{sl}_3(\R)$. Conversely, every
+simple real Lie algebra of real rank at least two that is not of this kind
+contains $\mathfrak{sl}_3(\R)$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\mathfrak s\subseteq\mathfrak g$ is isomorphic to $\mathfrak{sl}_3(\R)$ and
+let $\mathfrak a'$ be the diagonal Cartan subalgebra of $\mathfrak s$. Its
+elements act on $\mathfrak g$ (a finite-dimensional representation of
+$\mathfrak s$) diagonalizably with real eigenvalues, so $\mathfrak a'$ is an
+abelian subspace of $\mathfrak g$ of real-diagonalizable elements, of
+dimension $2$ = the real rank, hence a maximal one, conjugate to the
+standard one. The roots of $\mathfrak s$ are weights of $\mathfrak a'$ on
+$\mathfrak g$, so they are restricted roots of $\mathfrak g$. The Killing
+form of $\mathfrak g$ restricts to an invariant form on the simple algebra
+$\mathfrak s$, hence to a multiple of the Killing form of $\mathfrak s$, and
+this multiple is positive because both forms are positive definite on
+$\mathfrak a'$. So angles between roots are the same in $\mathfrak s$ and in
+$\mathfrak g$, and the restricted root system of $\mathfrak g$ contains two
+roots at an angle of $120^\circ$. The angles between roots of $B_2$ and
+$BC_2$ ($\pm e_1,\pm e_2,\pm e_1\pm e_2$ and, for $BC_2$, $\pm2e_1,\pm2e_2$)
+are multiples of $45^\circ$. This is a contradiction.
+
+For the converse, let $\Sigma$ be the restricted root system of
+$\mathfrak g$. If $\Sigma$ is not of type $B_2$ or $BC_2$, then $\Sigma$
+contains two roots $\alpha,\beta$ of equal length at an angle of $120^\circ$
+such that $\alpha-\beta$, $2\alpha+\beta$ and $\alpha+2\beta$ are not roots:
+adjacent simple roots in types $A_n$, $D_n$, $E_n$; two long roots in
+$G_2$ and $F_4$; and $e_1-e_2$, $e_2-e_3$ in $B_n$, $C_n$, $BC_n$ for
+$n\ge3$. (The three vectors $\alpha-\beta$, $2\alpha+\beta$, $\alpha+2\beta$
+have squared length $3\abs\alpha^2$. Two roots of an irreducible root system
+have squared lengths in the ratio $3$ only in type $G_2$, where the longer
+one is a long root; so the three vectors are not roots when $\alpha$ is long
+or the type is not $G_2$.) Let
+$\vartheta$ be a Cartan involution adapted to $\mathfrak a$, and choose nonzero
+$X_\alpha\in\mathfrak g_\alpha$, $X_\beta\in\mathfrak g_\beta$. For
+$\gamma=\alpha,\beta$ put $E_\gamma=X_\gamma$, $F_\gamma=-\vartheta X_\gamma$ and
+$H_\gamma=[E_\gamma,F_\gamma]$. The element $[X_\gamma,\vartheta X_\gamma]$ lies
+in the centralizer of $\mathfrak a$ and is mapped to its negative by
+$\vartheta$, so it lies in $\mathfrak a$; it is a negative multiple of the
+element of $\mathfrak a$ dual to $\gamma$ under the Killing form. After
+scaling $X_\gamma$ by a positive number, $\gamma(H_\gamma)=2$, so
+$(E_\gamma,F_\gamma,H_\gamma)$ is an $\mathfrak{sl}_2$-triple, and
+$\beta(H_\alpha)=\alpha(H_\beta)=-1$ because $\alpha,\beta$ have equal length
+and make an angle of $120^\circ$. The remaining Serre relations of type $A_2$
+hold: $[E_\alpha,F_\beta]\in\mathfrak g_{\alpha-\beta}=0$ and
+$(\operatorname{ad}E_\alpha)^2E_\beta\in\mathfrak g_{2\alpha+\beta}=0$, and the
+same with $\alpha,\beta$ exchanged and with $\vartheta$ applied. So these
+elements generate a nonzero homomorphic image of the split algebra
+$\mathfrak{sl}_3(\R)$, which is simple; the image is isomorphic to
+$\mathfrak{sl}_3(\R)$. (Compare \cite[Proposition~I.1.6.2]{Margulis}.)
+\end{proof}
+
+From the tables of restricted root systems (for example
+\cite[Chapter~X, Table~VI]{Helgason}, \cite[Appendix~C]{Knapp}), the algebras of
+Proposition~\ref{prop:scope} are, for orientation (the proofs above do not use
+this list): $\mathfrak{so}(2,q)$ for $q\ge3$ (with $\mathfrak{so}(2,3)\cong\mathfrak{sp}_4(\R)$),
+$\mathfrak{su}(2,q)$ for $q\ge2$, $\mathfrak{sp}(2,q)$ for $q\ge2$, $\mathfrak{so}^*(8)$,
+$\mathfrak{so}^*(10)$, $\mathfrak e_{6(-14)}$, and $\mathfrak{sp}_4(\C)$ viewed as a real
+Lie algebra. (The list has two repetitions:
+$\mathfrak{su}(2,2)\cong\mathfrak{so}(2,4)$ and $\mathfrak{so}^*(8)\cong\mathfrak{so}(2,6)$.) The new groups of Theorem~\ref{thm:B} are all connected Lie groups
+with these Lie algebras, including the covers with infinite center such as
+$\widetilde{\Sp}_4(\R)$, and all their lattices, for example $\Sp_4(\Z)$.
+
+\begin{remark}[consequences]\label{rem:consequences}
+The known consequences of strong Banach property $(T)$ should apply to the
+groups and lattices of Theorem~\ref{thm:B} by the arguments of Lafforgue
+\cite{Laf08,Laf09} and \cite[Section~7]{dLdlS15}: fixed points for continuous
+affine actions on spaces in $\cls$ whose linear part has small exponential
+growth (through the representation on $X\oplus_2\C$, whose type constant is at
+most $\max\{M,1\}$), and the nonembeddability into spaces of $\cls$ of the
+expanders formed by finite quotients of a lattice. We have not written out
+these arguments, and we state no theorem about them. For isometric actions on uniformly convex spaces and for groups
+with finite center, the fixed-point statement and the super-expander
+statement are theorems of de Laat and de la Salle \cite{dLdlS23}; we claim
+nothing there.
+\end{remark}
+
+\begin{remark}[symmetric measures in the lattice step]\label{rem:sym}
+This remark concerns the step ``by symmetry'' in the proof of
+\cite[Theorem~5.4]{dlS19}. For a two-step representation $\pi$ of the lattice
+$\Gamma$, the dual maps $\pi^\vee(\gamma)=\pi(\gamma^{-1})^*$ form a two-step
+representation with middle space $X_1^*$, and
+$\pi^\vee(\gamma_1m)=\pi(\check m\,\gamma_1^{-1})^*$ for a finitely supported
+measure $m$, where $\check m$ is the image of $m$ under inversion. For a
+non-cocompact lattice the measures $m^{(0)}_n$ need not be finitely supported;
+the identity still holds for them and for their fixed translates, because
+\cite[Lemma~5.6]{dlS19} gives $\sum_\gamma e^{s\ell(\gamma)}m^{(0)}_n(\gamma)<\infty$
+in the range of $s$ used there, so that the series defining these operators
+converge absolutely in operator norm and can be dualized term by term. So left
+invariance for $\pi^\vee$ gives right invariance for $\check m$, and the step
+is correct as written when the measures $m^{(0)}_n$ of that proof are
+symmetric. Two facts give this. First, $m^{(0)}_n$ is the image of
+$\widetilde m_n\otimes d\omega$ under $(g,\omega)\mapsto\alpha(g^{-1},\omega)^{-1}
+=\alpha(g,g^{-1}\cdot\omega)$, and the action on the fundamental domain
+preserves the measure; hence the measure built from the reflection of
+$\widetilde m_n$ is the reflection of $m^{(0)}_n$, and $m^{(0)}_n$ is
+symmetric when $\widetilde m_n$ is. Second, symmetric witnesses always exist:
+
+\emph{if $(G,\ell)$ has $(*_{\mathcal E})$ with constants $s,t,C$ and measures
+$m_n$, then it has $(*_{\mathcal E})$ with symmetric measures.} Indeed, we
+may assume $s\le t/3$. Let $\pi$ be a two-step representation as in
+Definition~\ref{def:star}, with limit $P$, and let $h\in G$. The maps
+$\pi_0(\,\cdot\,h)$ and $\pi_1$ form a two-step representation with the
+constant $Le^{s\ell(h)}$, and its limit is again $P$, by the invariance
+property of $\pi$. Hence
+$\norm{\pi(m_n\delta_h)-\pi(m_n)}\le2CL^2e^{2s\ell(h)-tn}$. Integrating over $h$
+with respect to $\check m_n$, which is carried by $\{\ell\le n\}$, gives
+$\norm{\pi(m_n*\check m_n)-\pi(m_n)}\le2CL^2e^{-tn/3}$. The measures
+$\nu_n=m_n*\check m_n$ are symmetric, are carried by $\{\ell\le2n\}$, and
+satisfy $\norm{\pi(\nu_n)-P}\le3CL^2e^{-tn/3}$. Applying this to the two-step
+representation $\pi_0(\,\cdot\,g')$, $\pi_1(g\,\cdot\,)$, whose limit is also
+$P$, gives $\norm{\pi(\delta_g\nu_n\delta_{g'})-P}\to0$ for all $g,g'$. After
+the change of index $k\mapsto\nu_{\lfloor k/2\rfloor}$ this is
+$(*_{\mathcal E})$ with symmetric measures. (Here $\nu_n$ is carried by
+$\{\ell\le2n\}$. If ``supported'' is read as the closed support, fix a relatively
+compact neighbourhood $U$ of the identity and $D=\sup_U\ell$; then the closure
+of $\{\ell\le2n\}$ lies in $\{\ell\le2n+D\}$, and the index change
+$k\mapsto\nu_{\lfloor(k-D)/2\rfloor}$ for large $k$, with symmetric
+probability measures on the finitely many first balls, gives the same
+conclusion with a larger constant.) The truncation to balls at the
+end of the proof of \cite[Theorem~5.4]{dlS19} keeps the symmetry, because
+$\ell$ is symmetric.
+\end{remark}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[the scalar case]\label{rem:scalar}
+For $E=\C$ the best exponent in Theorem~\ref{thm:A} is $1/3$. By Peter--Weyl, the
+norm of $P_RS_0$ on $L^2(\SU(2))$ is the supremum over $d\ge0$ and weights
+$m\equiv d\pmod2$, $\abs m\le d$, of $\abs{\psi(m/R)c_{d,m}}$, where $c_{d,m}$ is
+the diagonal matrix coefficient of $u_0$ at weight $m$ in
+$\operatorname{Sym}^d\C^2$. Taking the weight-$m$ Fourier coefficient of the
+character of $d_\theta u_0$ gives, with $N=d+1$,
+\[
+c_{d,m}=\frac1{2\pi}\int_0^{2\pi}e^{-im\theta}\,\frac{\sin(N\omega(\theta))}{\sin\omega(\theta)}\,d\theta,
+\qquad\omega(\theta)=\arccos\Bigl(\frac{\cos\theta}{\sqrt2}\Bigr),\qquad
+\omega''(\theta)=\frac{\cos\theta}{(1+\sin^2\theta)^{3/2}} .
+\]
+Sketch of the proof of the rate: the zeros of $\omega''$ are simple, so van der
+Corput's lemma of orders two and three gives $\abs{c_{d,m}}\le CN^{-1/3}$
+uniformly in $m$; for $m>0$, $d\equiv m\pmod2$ and $N=\sqrt2\,m+O(1)$, the
+phase $N\omega(\theta)-m\theta$ has first derivative $O(1)$, second
+derivative $0$ and third derivative of order $N$ at $\theta=\frac\pi2$, and the
+rescaling
+$\theta-\frac\pi2=N^{-1/3}v$ gives $\abs{c_{d,m}}\ge cN^{-1/3}$. The details are
+in the blind answer of Section~\ref{sec:record} and were checked by its
+readers; we do not reproduce them. A numerical computation agrees with this rate: for the weights
+$m=10,20,40,\dots,640$ the product $m^{1/3}\sup_d\abs{c_{d,m}}$ lies between
+$0.75$ and $0.85$, and the supremum is attained near $d\approx\sqrt2\,m$
+(script \texttt{scripts/\allowbreak hilbert\_rate.py}; numerical evidence, not
+a proof). We do not use the scalar case. The exponent of
+Theorem~\ref{thm:A} is at most $\frac1{16}$, far from $\frac13$: one has
+$\varepsilon\le\frac12$, because already for $E=\C$ the operators
+$\mathcal T_{N,0}$ of Yao's Corollary~3.6 have norm of order $A^{-N/2}$.
+\end{remark}
+
+\begin{remark}[no decay for $\ell^1$]
+On $L^2(\SU(2);\ell^1)$ the norm of convolution by a finite measure $\mu$ is its
+total variation. The operator $P_RS_0$ is convolution by
+$\int k_R(\theta)\mu_\theta\,d\theta$, whose total variation is
+$\int\abs{k_R}\ge\sup_m\abs{\psi(m/R)}$, so for $\psi\ne0$ it does not tend to
+$0$. In the proof above, the type of $E$ enters only through
+Lemma~\ref{lem:yao}. That lemma fails for $\ell^1$, since the finite Fourier
+transform has norm $1$ on $\ell^2_A(\ell^1)$, and so do the statements that
+are derived from it.
+\end{remark}
+
+\begin{remark}[other proofs]\label{rem:other}
+Two longer proofs of Theorem~\ref{thm:A} were found earlier in this project,
+by slope-averaged frequency packets and by a cutoff at the mixed coefficient.
+Both use in addition Yao's parabolic partition \cite[Lemma~4.4]{Yao} and a
+dyadic radial regularization of the incidence; they rest on the same
+mechanism (at the fold, the cutoff to the degenerate direction is an integral
+of translations whose phase and translation carry the same bilinear form). We
+do not reproduce them.
+\end{remark}
+
+\begin{remark}[the exponent]
+The choice $J=\lceil K^{3/8}\rceil$, $B=K^{7/8}$ is not optimal. The same
+proof with $J=\lceil K^{a}\rceil$ and $B=K^{a+1/2}$,
+$a=(2+\varepsilon)/(6+2\varepsilon)$, gives the five error terms
+$K^{-\varepsilon(1/2-a)}$ (twice), $K^{1-3a}$, $K^{1/2-2a}$ and $K^{-a}$, and
+hence Theorem~\ref{thm:A} with $\eta=\varepsilon/(6+2\varepsilon)$. We keep
+the simpler choice.
+\end{remark}
+
+\section{Inputs not proved here}\label{sec:inputs}
+\begin{enumerate}
+\item Bourgain's theorem \cite[Theorem~1]{Bourgain} in the finite Fourier
+form \cite[Theorem~2.2]{Yao}, \cite[Corollary~2.2]{LiaoNotes}.
+\item From the preprint \cite{Yao} (not refereed): Lemma~2.3, which gives
+Lemma~\ref{lem:L2}; and Corollary~3.6, which rests on Proposition~3.5 and gives
+estimate~(10) in the proof of Theorem~3.7, as derived in Section~\ref{sec:yao}.
+Through Proposition~\ref{prop:dir} these are used for Theorems~\ref{thm:A}
+and~\ref{thm:C}. Nothing else from \cite{Yao} is used; in particular not its
+Theorem~5.4, which is cited for the statement of Theorem~\ref{thm:C}.
+\item De la Salle's criterion \cite[Theorems~1.5 and~5.11]{dlS19} (published),
+including its Section~3.3 (details for $\Sp_4(\R)$ and $\widetilde{\Sp}_4(\R)$ left to the
+reader), Section~4 and Remark~4.2, Section~5 and Remark~5.5.
+\item From \cite{dLdlS15} (published): the one-space arguments for $\Sp_4(\R)$ and
+$\widetilde{\Sp}_4(\R)$ (Theorems~4.2 and~5.1, Propositions~6.2 and~6.3), and the
+reduction of Section~6.2.
+\item The existence of $\mathfrak{sl}_3(\R)$ or $\mathfrak{sp}_4(\R)$ in every simple real
+Lie algebra of real rank at least two \cite[Proposition~I.1.6.2]{Margulis}, and the
+tables of restricted root systems \cite{Helgason,Knapp}.
+\item The theorem of Maurey and Pisier \cite{MP}: a Banach space without
+nontrivial type contains the spaces $\ell^1_n$ uniformly. It is used only in
+Lemma~\ref{lem:D}(iii), for the product case of Theorem~\ref{thm:B}.
+\end{enumerate}
+
+\section{Provenance and verification record}\label{sec:record}
+
+This section is part of the manuscript on purpose: a reader should know how
+the proofs were found and checked. All dates are 25 November 2026 (UTC).
+The file \texttt{CHECKS.md} that accompanies this manuscript lists every
+check.
+
+\emph{The question.} A second research session of this project, run with
+GPT-6.2 Sol, isolated Theorem~\ref{thm:A} as the missing estimate and wrote two
+longer proofs of it (Remark~\ref{rem:other}), two days after Yao's preprint
+appeared.
+
+\emph{The main proof.} The proof of Theorem~\ref{thm:A} in
+Sections~\ref{sec:yao}--\ref{sec:proofA} follows a blind proof by GPT-6.2 Astra,
+which received only the statement, the definitions and the text of Yao's
+preprint, and did not see the earlier proofs. The call ran twice because of an
+automatic retry. The text used here is the second answer (written at
+09:33~UTC; SHA-256 \texttt{a61726e4\ldots b098}). The first answer was
+overwritten and is lost; it used other coordinates and the same mechanism.
+
+\emph{Checks of the main proof.}
+(a) Claude Opus~5.5 read the second answer line by line: every step proved,
+no mathematical error, one surplus citation (Yao's Lemma~3.4 is not a
+hypothesis of his Corollary~3.6), removed here.
+(b) Gemini 4 Neon read the same answer line by line as a hostile referee.
+Its report marks all $24$ steps as proved, with no error and no gap, and
+names the fold lemma as the most delicate step. In a separate conversation,
+from the bare statement and Sections~2 and~3 of \cite{Yao} only, Gemini 4 Neon
+wrote its own proof of Theorem~\ref{thm:A}, by another route (no
+localization, a two-shift form of Yao's Proposition~3.5) and with a smaller
+exponent. A Claude Fable~5.2 agent read both answers line by line; the second
+proof is correct after the repair of one constant. So Theorem~\ref{thm:A} has
+two independent proofs, from two model families, and each was read line by
+line by a model of another family.
+(c) A Claude Opus~5.5 agent wrote this manuscript from the second answer and
+re-derived every step. A Claude Fable~5.2 agent, which had not written it,
+then read Sections~\ref{sec:yao}--\ref{sec:holder} and~\ref{sec:groups} line by line and
+re-derived every displayed formula by hand; it found no mathematical error and
+repaired the wording in several places (among them the proof of the converse
+in Proposition~\ref{prop:scope}).
+(d) The formulas of Section~\ref{sec:geometry} were checked by exact symbolic
+differentiation and by Monte Carlo sampling (script
+\texttt{scripts/\allowbreak torus\_geometry\_check.py}).
+(e) The parts of Yao's preprint used in Lemma~\ref{lem:yao} (Lemma~2.3,
+Proposition~3.5, Corollary~3.6, estimate~(10)) were re-derived line by line by
+two Claude readers.
+(f) The manuscript itself went to two referees of other model families.
+GPT-6.2 Astra checked the parts that are not in the blind proof
+(Lemma~\ref{lem:yao}, Proposition~\ref{prop:dir}, Section~\ref{sec:holder},
+Section~\ref{sec:groups}, the remarks) and read
+Sections~\ref{sec:geometry} and~\ref{sec:proofA} again; its verdict was
+``correct with repairs''. Gemini 4 Neon read an earlier text of the whole
+manuscript as a hostile referee; its verdict was ``correct with repairs''.
+Neither report found an error in
+Sections~\ref{sec:yao}--\ref{sec:holder}. The repairs concern
+Section~\ref{sec:groups} and the wording, and all are made in this version:
+the proof of the converse in Proposition~\ref{prop:scope} (type $G_2$, and a
+sign in the $\mathfrak{sl}_2$-triples); Lemma~\ref{lem:D}(iii), which the
+product case of Theorem~\ref{thm:B} needs (argument proposed by Neon);
+Remark~\ref{rem:sym} on symmetric measures in the lattice step of
+\cite{dlS19} (argument proposed by Astra); the convention on supports in
+Lemma~\ref{lem:quot}; the constant in (1.3); and three places where a bound
+was written as an operator norm on the whole space although only the bound on
+the relevant functions is proved and used.
+(g) The passages written after these two reports, and Section~\ref{sec:latitude}
+and the new scope sentences of this version, went to GPT-6.2 Astra for a
+further referee check (SHA-256 \texttt{5204238c\ldots c80f}); a Claude Opus~5.5
+agent had read the same passages line by line before. The verdict was
+``correct with repairs'': Section~\ref{sec:latitude}, Lemma~\ref{lem:D}(iii),
+the converse in Proposition~\ref{prop:scope} and the reduction of
+Section~\ref{sec:proofA} were proved; Remark~\ref{rem:sym} was proved after two
+additions (absolute convergence of the dual series for non-cocompact lattices,
+by \cite[Lemma~5.6]{dlS19}, and the difference between carried measures and
+closed supports); the attribution of Theorem~\ref{thm:C} to Yao was narrowed to
+what Yao states (base point $0$, some exponent); the lists of inputs were made
+consistent; and the exponent for $E=\C$ in Remark~\ref{rem:latl1} was
+qualified. All these repairs are made in this version. A consistency check of
+the accompanying files by GPT-6.2 Sol led to further changes of wording.
+
+\emph{The latitude estimate.} A Claude Fable~5.2 agent, looking for
+consequences of the method, observed (and checked by computer algebra) that
+in height and azimuth coordinates the latitude operator has no fold. GPT-6.2
+Astra then wrote the proof of Theorem~\ref{thm:C} that Section~\ref{sec:latitude}
+follows (SHA-256 \texttt{1978791f\ldots55a5}); it received the statement, the
+directional estimate (Proposition~\ref{prop:dir}) as a tool and Sections~2
+and~3 of \cite{Yao}, and was told not to read or use Sections~4 and~5 of
+\cite{Yao}. That Claude agent read the proof line by line, with every formula
+checked by computer algebra; a Claude Opus~5.5 agent read it again line by
+line before it saw any other report. Gemini 4 Neon read it as a hostile
+referee (SHA-256 \texttt{894ab16f\ldots29fd}); its verdict was ``proved with
+repairs'', with no mathematical error. Its seven points are made in
+Section~\ref{sec:latitude}: the hypotheses $\abs\delta\le\frac34$ and $b\in
+C^1$ in Lemma~\ref{lem:band}; the operators $V_s(t)$ act on the band subspace
+$X_{1,N}$, where they are bounded; the ranges of the multipliers $P_K$; the
+density argument; the restriction $h\le1$; the constant at other base
+points; and joint measurability. So Theorem~\ref{thm:C} has a proof by one model family, read line by
+line by two others.
+
+\emph{Checks of the other parts.} The two earlier proofs were checked by
+GPT-6.2 Astra (a comparison of both proofs, and a hostile line-by-line read of
+the longer manuscript), by Claude, and the decisive slope-averaging step by
+Gemini 4 Neon. The deduction of Theorem~\ref{thm:B} from the two compact
+bounds was checked by GPT-6.2 Astra and by Claude; that check found the
+error about the center in Remark~\ref{rem:center}. Literature searches
+(arXiv, citations of \cite{dLdlS15,dlS19,Yao}, registries of AI mathematics,
+GitHub, MathOverflow), the last one ending at 12:18~UTC, found no earlier
+proof of Theorem~\ref{thm:A}, of Theorem~\ref{thm:B} for the groups of type
+$B_2$ and $BC_2$, or of a second proof of the latitude estimate. Such a search
+cannot be complete.
+
+\emph{What has not been done.} No human has refereed any part of this
+manuscript. No statement is formalized in Lean. We do not use
+Theorem~5.4 of \cite{Yao}; Theorem~\ref{thm:C} takes its place. We did not
+check Yao's own proof of that theorem. The details of the
+two-step $\Sp_4$ case of \cite[Section~3.3]{dlS19} are not written out here
+or, as far as we know, anywhere. Yao's preprint is two days old and
+unrefereed. Every checker named above is an AI model.
+
+\begin{thebibliography}{99}
+
+\bibitem{BFGM}
+U.~Bader, A.~Furman, T.~Gelander and N.~Monod,
+\emph{Property (T) and rigidity for actions on Banach spaces},
+Acta Math. \textbf{198} (2007), 57--105.
+
+\bibitem{Bourgain}
+J.~Bourgain, \emph{A Hausdorff--Young inequality for $B$-convex Banach spaces},
+Pacific J. Math. \textbf{101} (1982), 255--262.
+
+\bibitem{dLdlS15}
+T.~de Laat and M.~de la Salle,
+\emph{Strong property (T) for higher rank simple Lie groups},
+Proc. London Math. Soc. (3) \textbf{111} (2015), 936--966.
+arXiv:1401.3611.
+
+\bibitem{dLdlS23}
+T.~de Laat and M.~de la Salle,
+\emph{Actions of higher rank groups on uniformly convex Banach spaces},
+arXiv:2303.01405 (2023; version~3, 2026), accepted in Ann. of Math.
+
+\bibitem{dlS16}
+M.~de la Salle, \emph{Towards strong Banach property (T) for $\mathrm{SL}(3,\mathbb R)$},
+Israel J. Math. \textbf{211} (2016), 105--145. arXiv:1307.2475.
+
+\bibitem{dlS19}
+M.~de la Salle, \emph{Strong property (T) for higher rank lattices},
+Acta Math. \textbf{223} (2019), 151--193. arXiv:1711.01900.
+
+\bibitem{dlS-AIF}
+M.~de la Salle, \emph{A duality operators/Banach spaces},
+Ann. Inst. Fourier (Grenoble) \textbf{76} (2026), no.~3, 1119--1161.
+arXiv:2101.07666.
+
+\bibitem{Helgason}
+S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, 1978.
+
+\bibitem{Knapp}
+A.~W.~Knapp, \emph{Lie Groups Beyond an Introduction}, 2nd ed., Birkh\"auser, 2002.
+
+\bibitem{Laf08}
+V.~Lafforgue, \emph{Un renforcement de la propri\'et\'e (T)},
+Duke Math. J. \textbf{143} (2008), 559--602.
+
+\bibitem{Laf09}
+V.~Lafforgue, \emph{Propri\'et\'e (T) renforc\'ee banachique et transformation de Fourier rapide},
+J. Topol. Anal. \textbf{1} (2009), 191--206.
+
+\bibitem{LdSW}
+J.~L\'ecureux, M.~de la Salle and S.~Witzel,
+\emph{Strong property (T), weak amenability and $\ell^p$-cohomology in $\tilde A_2$-buildings},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{57} (2024), 1371--1444.
+
+\bibitem{LiaoNotes}
+B.~Liao, \emph{Strong Banach property (T), after Vincent Lafforgue},
+preprint, arXiv:1212.4646 (2012).
+
+\bibitem{Liao14}
+B.~Liao, \emph{Strong Banach property (T) for simple algebraic groups of higher rank},
+J. Topol. Anal. \textbf{6} (2014), 75--105.
+
+\bibitem{Margulis}
+G.~A.~Margulis, \emph{Discrete Subgroups of Semisimple Lie Groups},
+Ergeb. Math. Grenzgeb. (3) \textbf{17}, Springer, 1991.
+
+\bibitem{MP}
+B.~Maurey and G.~Pisier,
+\emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et
+propri\'et\'es g\'eom\'etriques des espaces de Banach},
+Studia Math. \textbf{58} (1976), 45--90.
+
+\bibitem{Opp}
+I.~Oppenheim, \emph{Banach property (T) for $\mathrm{SL}_n(\mathbb Z)$ and its applications},
+Invent. Math. \textbf{234} (2023), 893--930.
+
+\bibitem{Yao}
+J.~Yao, \emph{Strong Banach property $(T)$ for $\mathrm{SL}_3(\mathbb R)$},
+arXiv:2611.30842v1 (23 November 2026), preprint, not refereed.
+
+\end{thebibliography}
+
+\end{document}
