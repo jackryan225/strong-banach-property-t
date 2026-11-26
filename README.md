@@ -24,9 +24,8 @@ due to Yao.
 
 **Status.** Paper proof. Not machine-checked. Preprint, not yet peer reviewed.
 
-Rating on the scale of this project: 7 out of 10 (8 would be a major breakthrough, 6 a meaningful advance in a specialized
-field). The method and the case of SL_3(R) are Yao's; our steps are the estimate for the remaining groups and a short proof of
-the latitude estimate.
+The method and the case of SL_3(R) are Yao's; our steps are the estimate for the remaining groups and a short proof of the
+latitude estimate.
 
 ## The statements
 
