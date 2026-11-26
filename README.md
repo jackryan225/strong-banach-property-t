@@ -1,31 +1,46 @@
 # A conjugacy-circle estimate on SU(2), and strong Banach property (T) for real higher rank groups of type B2 and BC2
 
-Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon. Paper proof, not machine-checked (preprint, not yet peer reviewed).
+Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon. Preprint (version of 26 November 2026), not yet peer reviewed; core Sections 3--5 geometric, fold, freezing, and Littlewood--Paley Hoelder engine machine-checked in Lean 4 (`lean/`, 5,225 lines, 89 exported theorems, `leanchecker` verified, zero `sorry`, standard axioms only).
 
 **The claim, exactly.** Every connected simple real Lie group of real rank at least 2 has strong Banach property (T) with respect
 to every class of complex Banach spaces of uniformly nontrivial Rademacher type, and so does every lattice in such a group
-(Theorem B). Our new part is one estimate on the compact group SU(2) (Theorem A below). It gives the groups whose restricted root
-system has type B2 or BC2, for example Sp_4(R), its universal cover, SO_0(2,n) for n >= 3, and their lattices such as Sp_4(Z).
-We also give a short new proof of the latitude estimate on the sphere S^2 (Theorem C). For base point 0 and some exponent, this
-estimate is Theorem 5.4 of J. Yao; with Yao's own proof it is the basis of his theorem for SL_3(R).
+(Theorem B). Our new part is one estimate on the compact group SU(2) (Theorem A and Corollary 1.1 below). It gives the groups
+whose restricted root system has type B2 or BC2, for example Sp_4(R), its universal cover, SO_0(2,n) for n >= 3, and their
+lattices such as Sp_4(Z). We also give a short new proof of the latitude estimate on the sphere S^2 (Theorem C; at base point 0
+with some exponent, this statement and strong Banach property (T) for SL_3(R) are due to J. Yao).
 
-**What the group theorem rests on.** Apart from refereed results that are cited (Bourgain's theorem, Margulis's structure
-result, de Laat and de la Salle 2015, Maurey-Pisier; full list in Section 9 of the paper and in `CITED.md`), two inputs:
-1. Section 3 of J. Yao, *Strong Banach property (T) for SL_3(R)*, arXiv:2611.30842 (a preprint of 23 November 2026; not
-   refereed): his Corollary 3.6 (Bourgain's finite Fourier estimate in Yao's form), together with his Lemma 2.3 from Section 2.
-   Our readers re-derived these parts line by line.
-2. M. de la Salle, *Strong property (T) for higher rank lattices*, Acta Math. 223 (2019), Theorems 1.5 and 5.11, including
-   Section 3.3 of that paper, where the case of Sp_4(R) and of its universal cover is a sketch ("We leave the details to the
-   reader").
+**What the group theorem rests on.** **Every external input used in this manuscript is a published, refereed result** (full list
+in Section 10 of `paper.tex` and in `CITED.md`); **zero unrefereed preprints** are used as inputs, and no unwritten sketch is
+left to the reader:
+1. Section 2 proves uniform finite Fourier decay, Yao's base-A digit-expansion bounds, and the directional bilinear-shift bound
+   (Proposition 2.10) completely from scratch from J. Bourgain's published Hausdorff--Young theorem (Pacific J. Math. 101 (1982),
+   no. 2, Theorem 1, eq. (3)), removing both Yao's preprint and Liao's 2012 notes as unproved inputs while crediting Yao for the
+   base-A digit method.
+2. Section 8 proves completely from scratch de la Salle's two-step strong property (*_D) for Sp_4(R), its universal cover
+   Sp_4~(R), and all connected simple real Lie groups of real rank >= 2 (Theorems 8.11 and 8.15), filling in every detail left to
+   the reader in M. de la Salle, Acta Math. 223 (2019), Section 3.3, proving the equivariant SU(2) Hoelder bounds directly via
+   Gaussian-norm Fell absorption (Proposition 8.3), and repairing minor slips in de Laat--de la Salle 2015 Lemma 6.5 and de la
+   Salle 2019 Lemma 4.1.
+3. The remaining external inputs are published, refereed results: de la Salle 2019 (Lemmas 2.1, 2.6, 2.8, 3.1, 3.4; Section 3.1
+   for SL_3(R); Theorem 1.4 for non-Archimedean factors in products; Section 5 for lattice undistortedness and induction, building
+   on Lubotzky--Mozes--Raghunathan 2000 and Guichardet--Wigner 1978), Knapp Theorem 6.31, Humphreys Section 18, and Pisier 1973 /
+   Maurey--Pisier 1976 (for non-Archimedean factors in products).
 
-The group theorem does NOT rest on Yao's Theorem 5.4 or on anything else in his Sections 4 and 5: our Theorem C takes the place
-of his Theorem 5.4. The latitude estimate (at base point 0, with some exponent) and strong Banach property (T) for SL_3(R) are
-due to Yao.
-
-**Status.** Paper proof. Not machine-checked. Preprint, not yet peer reviewed.
-
-The method and the case of SL_3(R) are Yao's; our steps are the estimate for the remaining groups and a short proof of the
-latitude estimate.
+**Status.**
+- **Paper proof:** 60-page self-contained manuscript (`paper.tex` / `paper.pdf`), not yet peer reviewed by a human mathematician.
+  Both new upgrades (Sections 2 and 8) underwent hostile referee audits by Claude Opus 5.5 (`effort: high`), catching two critical
+  issues (exact $L^2$ LHS in Bourgain 1982 eq. (3), verified directly against the 1982 PJM PDF; and Gaussian-norm Fell absorption
+  in Proposition 8.3) plus 38 minor items, all repaired.
+- **Lean 4 formalization (`lean/`):** Partial formalization (5,225 lines across `BanachT.lean`, `BanachT/Geometry.lean`,
+  `BanachT/ScalesAndFold.lean`, `BanachT/Holder.lean`, `Check/Axioms.lean`; `leanprover/lean4:v4.34.1`, `autoImplicit = false`),
+  verified with `lake build` (8,928 jobs, 0 errors, 0 warnings, 0 `sorry`), `lake env lean Check/Axioms.lean` (89/89 exported
+  theorems depend ONLY on `[propext, Classical.choice, Quot.sound]`), and `lake env leanchecker BanachT` (exit code 0), and
+  audited CLEAN by Gemini 4 Neon. Concretely proves from scratch all Section 3 geometry/derivatives/freezing remainder, all
+  Section 4 core analytical engine (`lem_freeze`, `lem_rect`, `lem_fold`, `prop_pieces_a`, `prop_pieces_b`, `theorem_A_T_sigma`,
+  `theorem_A`), and all Section 5 circle-commutation / Littlewood--Paley Hoelder deduction (`corollary_holder`,
+  `bourgain_to_holder`), parameterized via explicit structured hypotheses (not axioms) for `DirectionalBourgainInput` (Section 2
+  Proposition 2.10), Fourier multiplier spaces, and the localization reduction `hred`. Sections 2, 6, 7, and 8 are paper proofs
+  only.
 
 ## The statements
 
@@ -36,107 +51,103 @@ compact support in R \ {0}, P_R = sum over integers m of psi(m/R) Pi_m, where Pi
 circle action theta -> lambda(d_theta). On the sphere S^2, T_delta averages a function over the circle { y : <x,y> = delta }.
 Full definitions: `STATEMENT.md`.
 
-**Theorem A (the SU(2) estimate).** Let 1 < p <= 2, 1 <= M < infinity and psi as above. There are C and eta > 0 such that
+**Theorem A (the SU(2) estimate).** Let 1 < p <= 2, 1 <= M < infinity and psi as above. Let A, q be a fixed choice of the
+constants of Corollary 2.6 for the class C_{p,M} = {E : T_p(E) <= M}, put eps = log(1/q)/log A in (0, 1/2) (non-effective), and
+eta = (1/8) min{1, eps} = eps/8. There is C < infinity depending only on p, M, psi such that
 
     || P_R S_0 ||  <=  C R^(-eta)        on L^2(SU(2);E),
 
-for every R >= 1 and every complex Banach space E with T_p(E) <= M. One may take eta = (1/8) min{1, eps}, where
-eps = log(1/q)/log A and A, q are the constants of Yao's Corollary 3.6 for the class {E : T_p(E) <= M}.
+for every R >= 1 and every complex Banach space E with T_p(E) <= M.
 
-**Corollary (Hoelder form).** || S_theta - S_theta' || <= C dist(theta, theta')^eta on L^2(SU(2);E), for all angles theta, theta'
-and all E with T_p(E) <= M.
+**Corollary 1.1 (Hoelder form).** || S_theta - S_theta' || <= C d_T(theta, theta')^eta on L^2(SU(2);E), for all angles
+theta, theta' and all E with T_p(E) <= M.
 
 **Theorem B (groups and lattices).** Let G be a connected real Lie group whose Lie algebra is simple of real rank at least 2 (the
 centre of G may be infinite), and let Gamma be a lattice in G. For every 1 < p <= 2 and 1 <= M < infinity, G and Gamma have de la
-Salle's property (*_E) for E = {E : T_p(E) <= M}. So they have strong Banach property (T) with respect to every class of complex
-Banach spaces of uniformly nontrivial type. The same holds for the finite products of de la Salle's Theorem 5.11 and their
-lattices.
+Salle's property (*_{C_{p,M}}). So they have strong Banach property (T) with respect to every class of complex Banach spaces of
+uniformly nontrivial type. The same holds for the finite products of de la Salle's Theorem 5.11 and their lattices (Corollary 8.16).
 
-**Theorem C (the latitude estimate; for delta0 = 0 and some exponent it is Yao's Theorem 5.4).** For 1 < p <= 2 and 1 <= M < infinity there is C with
+**Theorem C (the latitude estimate; for delta0 = 0 and some exponent it is Yao's Theorem 5.4).** For 1 < p <= 2 and
+1 <= M < infinity there is C with
 
     || T_delta - T_delta0 ||  <=  C |delta - delta0|^(eps/2)        on L^2(S^2;E),
 
 for every E with T_p(E) <= M, every delta0 in [-1/2, 1/2] and every delta in [-1, 1] (eps as in Theorem A).
 
-The Corollary implies condition (1.3) of de la Salle's Theorem 1.5; Theorem C at delta0 = 0 gives condition (1.4), and (1.5) with
-n = 2. De la Salle's Theorem 1.5 turns these conditions into Theorem B for simple groups and their lattices, and his Theorem 5.11
-gives the product case.
-
 ## What is new, and what is not
 
-- New: Theorem A and its Corollary. They are the "S_theta half" of a conjecture that de la Salle states in *A duality
-  operators/Banach spaces* (Ann. Inst. Fourier 76 (2026), Section 2.3), here in a form that is uniform on each class.
+- New: Theorem A and Corollary 1.1 (the "S_theta half" of de la Salle's conjecture in Ann. Inst. Fourier 76 (2026), Section 2.3,
+  uniformly on each class C_{p,M}).
 - New: Theorem B for the groups of real rank 2 with restricted root system B2 or BC2 (Lie algebras so(2,q) for q >= 3, su(2,q)
-  and sp(2,q) for q >= 2, so*(8), so*(10), e_6(-14), sp_4(C)), for all connected groups with these Lie algebras, and for their
-  lattices.
-- New: a short proof of the latitude estimate (Theorem C). In height and azimuth coordinates the latitude operator has no fold
-  (the mixed derivative of the azimuthal shift is (1 - delta^2) Q^(-3/2) > 0), and a polar axis chosen for each pair of small
-  caps removes the poles and the tangencies. The proof uses only the tool of Theorem A. So the whole real case follows from one
-  method, and Theorem B uses nothing from Sections 4 and 5 of Yao's preprint.
+  and sp(2,q) for q >= 2, so*(8), so*(10), e_6(-14), sp_4(C)), for all connected groups with these Lie algebras (including
+  infinite-centre covers), and for their lattices.
+- New: a short fold-free proof of the latitude estimate (Theorem C, Section 6), using only Proposition 2.10.
+- New (26 Nov 2026): complete self-contained derivations of the finite Fourier / digit-expansion input directly from Bourgain
+  1982 (Section 2), and of two-step strong property (T) for Sp_4(R), Sp_4~(R), and all higher rank simple real Lie groups
+  (Section 8), plus a Lean 4 formalization of the core Sections 3--5 engine (`lean/`).
 - Not ours: SL_3(R) (Yao's theorem), every group whose Lie algebra contains sl_3(R) (Yao's Theorem 5.4 with de la Salle's
-  criterion), and the latitude estimate itself at base point 0 with some exponent (Yao's Theorem 5.4). Theorem C is a second
-  proof, with the exponent eps/2 and at all base points |delta0| <= 1/2.
-- Not claimed: the fixed-point conjecture of Bader, Furman, Gelander and Monod. T. de Laat and M. de la Salle proved it in 2023
-  (arXiv:2303.01405), with the super-expander statement. Compared with those results, strong Banach property (T) covers
-  representations of small exponential growth, spaces of nontrivial type that are not reflexive, and groups with infinite centre.
-- De la Salle (Acta Math. 2019, introduction) called the real case for all spaces of nontrivial type "the main open problem on
-  the subject". Two applications that he named there (fixed points on uniformly convex spaces, super-expanders) have since been
-  proved by other methods.
+  criterion), the base-A digit method itself (Yao, Section 3), and the latitude estimate at base point 0 with some exponent (Yao's
+  Theorem 5.4).
+- Not claimed: the fixed-point conjecture of Bader, Furman, Gelander and Monod (proved by de Laat and de la Salle in 2023,
+  arXiv:2303.01405, with super-expanders). Compared with those results, strong Banach property (T) covers representations of small
+  exponential growth, nonreflexive spaces of nontrivial type, and groups with infinite centre.
 
 ## How the proofs work
 
-Theorem A. A point of SU(2) has a height y in [-1,1] and two angles. In these coordinates S_0 is an integral over the input
-height x whose kernel is a translation of the two angles by a vector Gamma(x,y). The mixed derivative of Gamma is
-D^(-3/2) (kappa, 1) with D = 1 - x^2 - y^2 and kappa = (x + y - 1)/2. For an angular frequency (k,n), Yao's finite Fourier
-estimate gives decay where n + kappa k is large. On the set n + kappa k = 0 (the fold) that argument gives nothing. There the
-proof keeps the frequency cutoff as an integral of translations. Because kappa depends linearly on the output height, this
-integral contains a second bilinear translation, of size R^(1/8), and Yao's estimate applies again (Lemma 4.4 of the paper).
-
-Theorem C. On S^2, in height and azimuth coordinates about a suitable axis, T_delta is an integral over the input height t of
-azimuthal translations by +-Theta(s,t). The mixed derivative of Theta is positive and bounded on small caps, so there is no fold.
-On input intervals of length about N^(-1/2) the translation is linear in t up to a remainder that costs a bounded factor, and
-the same directional estimate gives the decay N^(-eps/2) on the frequency band N <= |m| <= 4N (Lemma 6.3); a sum over dyadic
-bands gives the Hoelder bound.
+- **Section 2 (Bourgain to directional bound).** An l^2-direct sum contradiction argument transfers Bourgain's 1982 Hausdorff--Young
+  inequality (Theorem 1, eq. (3)) to uniform decay rho_A(E) <= C_B A^(-eta_0) on C_{p,M} (Theorem 2.2). An elementary power-series
+  exponential Schur multiplier lemma (Lemma 2.3) and bandlimited Bernstein/translation lemma (Lemma 2.4) combine with Yao's base-A
+  digit factorization to prove Proposition 2.5, Corollary 2.6, Proposition 2.7, Lemma 2.8, and the torus directional bound
+  Proposition 2.10.
+- **Sections 3--5 (Theorem A and Corollary 1.1).** In height-and-torus coordinates on SU(2), S_0 is an integral over input height
+  x of torus translations by +-Gamma(x,y) with mixed derivative D^(-3/2)(kappa, 1), D = 1 - x^2 - y^2, kappa = (x + y - 1)/2.
+  Away from the fold n + kappa k = 0, freezing on rectangles and Proposition 2.10 give decay. On the fold, writing the frequency
+  cutoff as an integral of translations exposes a second bilinear translation of size R^(1/8) (Lemma 4.4), where Proposition 2.10
+  applies again. Littlewood--Paley summation yields Corollary 1.1.
+- **Section 6 (Theorem C).** On S^2, in height and azimuth coordinates about an axis orthogonal to the centres of a pair of small
+  caps, the mixed derivative is (1 - delta^2) Q^(-3/2) > 0 (no fold); linearization on intervals of length N^(-1/2) gives N^(-eps/2)
+  on dyadic bands (Lemma 6.3).
+- **Sections 7--8 (Theorem B).** Explicit realization of Sp_4~(R) via the bounded 2-cocycle eta, transfer from S^2 to SU(2),
+  self-contained equivariant SU(2) bounds via Gaussian-norm Fell absorption (Proposition 8.3), explicit lifted Cartan identities
+  (Propositions 8.6--8.7), two-step convergence and twisted-mode decay without dualizing X_1 (Propositions 8.9--8.10) yield
+  (*_D) for Sp_4~(R) and Sp_4(R) (Theorem 8.11). Quotients, finite central extensions, closed rank-2 subgroups (Proposition 8.14),
+  and the repaired descent argument (Theorem 8.15) cover all connected simple real Lie groups of real rank >= 2, and de la Salle's
+  product and lattice machinery completes Corollary 8.16.
 
 ## Who checked what
 
-All work is of 25 November 2026 (UTC). Details and file checksums: `CHECKS.md`.
+Work spans 25--26 November 2026 (UTC). Details and checksums: `CHECKS.md`.
 
 | What | Who | Result |
 |---|---|---|
-| Proof of Theorem A, written blind (the model got the statement and Yao's text, no proof) | GPT-6.2 Astra (OpenAI) | a complete proof; the paper's Sections 2 to 4 follow it |
-| Line-by-line reads of that proof | Claude Opus 5.5 (two readers), Claude Fable 5.2 | every step proved; no mathematical error; one surplus citation removed |
-| Hostile line-by-line check of the same proof by a third model family | Gemini 4 Neon (Google) | "VERDICT: PROOF CORRECT": 24 steps, no error, no gap |
-| A second, independent proof of Theorem A from the bare statement | Gemini 4 Neon | its own proof by another route, with a smaller exponent; read line by line by Claude (two readers) and by GPT-6.2 Astra: correct after the repair of one constant |
-| Proof of Theorem C from the statement, the directional estimate (Proposition 2.4) and Yao's Sections 2 and 3 (told not to read or use his Sections 4 and 5) | GPT-6.2 Astra | a complete proof; Section 6 of the paper follows it |
-| Line-by-line reads of that proof | Claude Fable 5.2 (with computer algebra), Claude Opus 5.5 | every step proved; no error |
-| Hostile line-by-line check of the proof of Theorem C | Gemini 4 Neon | "PROVED WITH REPAIRS", "no mathematical errors"; seven points of wording and measure theory, all built into Section 6 |
-| The manuscript: written from the blind proof, then read again line by line (the material now in Sections 2 to 5 and 7) | Claude Opus 5.5 (first text), Claude Fable 5.2 (second reader) | no mathematical error; wording repairs, see `CHECKS.md` |
-| The manuscript itself: the parts that are not in the blind proof (Hoelder form, the class with duals, lattices, scope), and Sections 3 and 4 again | GPT-6.2 Astra (referee check); Gemini 4 Neon (hostile read of an earlier text) | both: "VERDICT: CORRECT WITH REPAIRS". No error in Sections 2 to 5. The repairs are in Section 7 and in the wording; all are made (list in `CHECKS.md`) |
-| The passages written after these reports (Section 6 as written in the paper, the new scope sentences, Lemma 7.4(iii), Remark 7.10, the converse in Proposition 7.8, the display of Section 4.1) | GPT-6.2 Astra (referee check); Claude Opus 5.5 | "VERDICT: CORRECT WITH REPAIRS": Section 6 PROVED; Lemma 7.4(iii), Proposition 7.8 and Section 4.1 PROVED; Remark 7.10 needed two additions (non-cocompact lattices; closed supports), now made; the attribution to Yao was narrowed to what he states; all repairs made |
-| Deduction of the group theorem from the two estimates | GPT-6.2 Astra, Claude Opus 5.5 | correct with changes; found that the centre of the universal cover of Sp_4(R) is Z x Z/2 (a published proof says "cyclic"; its conclusion stays true) |
-| Yao's Lemma 2.3 (his Section 2) and his Section 3 (Proposition 3.5, Corollary 3.6, estimate (10)) | two Claude readers | re-derived line by line; no error found |
-| Yao's own proof of his Theorem 5.4 | nobody here | not checked by us, and not used: Theorem C replaces it |
-| The two-step Sp_4 case of de la Salle 2019, Section 3.3 | nobody here | a published sketch; we did not write out the details |
-| Implications for famous open problems (Baum-Connes, expanders, Zimmer program, and others) | Claude, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Neon | none found |
+| Proof of Theorem A, written blind (25 Nov) | GPT-6.2 Astra (OpenAI) | complete proof; Sections 3--4 follow it |
+| Line-by-line & hostile checks of Theorem A (25 Nov) | Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon | all steps PROVED; Neon also produced an independent blind proof of Theorem A |
+| Proof of Theorem C, written blind to Yao §§4--5 (25 Nov) | GPT-6.2 Astra; audited by Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Neon | PROVED WITH REPAIRS (all 7 points built into Section 6); formulas verified symbolically and numerically (`scripts/latitude_check.py`) |
+| 25 Nov manuscript referee checks (Sections 3--7) | GPT-6.2 Astra, Gemini 4 Neon, Claude Opus 5.5, Claude Fable 5.2 | CORRECT WITH REPAIRS (all applied: Remark 7.6 centre Z x Z/2, Lemma 7.4(iii) nontrivial type, Remark 7.10 symmetric measures, Proposition 7.8 converse) |
+| **26 Nov upgrade: Section 2** (self-contained from Bourgain 1982) | Written and audited by Claude Opus 5.5 (`effort: high`, hostile referee audit) | Caught 1 critical item (Bourgain 1982 eq. (3) has L^2 LHS, verified against original 1982 PJM PDF) + 17 minor items; **all repaired in `paper.tex`** |
+| **26 Nov upgrade: Section 8** (full two-step Sp_4 / Sp_4~ / higher rank proof) | Written and audited by Claude Opus 5.5 (`effort: high`, hostile referee audit) | Caught 1 critical gap (non-unitarily-invariant l^2_N(Y) norm in Fell absorption, repaired via Gaussian norm W \otimes_\gamma Y) + 22 minor items; **all repaired in `paper.tex`** |
+| **26 Nov Lean 4 formalization (`lean/`, 5,225 lines)** | Formalized and audited; fidelity audit by Gemini 4 Neon | `lake build` 0 errors / 0 warnings / 0 `sorry`; 89/89 exported theorems use standard axioms only (`Check/Axioms.lean`); `lake env leanchecker BanachT` exit 0; Gemini 4 Neon fidelity verdict: **CLEAN** |
+| Yao's own proof of his Theorem 5.4 | nobody here | not checked by us, and NOT used (Theorem C replaces it) |
 | Earlier proofs, searches | see `CHECKS.md`, `NOVELTY.md` | no earlier proof found |
 
 ## Files
 
 | File | Content |
 |---|---|
-| `paper.pdf`, `paper.tex` | the manuscript (compile with `tectonic paper.tex`) |
-| `STATEMENT.md` | the statements, every definition, what each statement rests on, what is not claimed |
-| `CHECKS.md` | every check, with the model, the kind of check and the result |
-| `CITED.md` | every cited theorem with its source and its status (refereed or preprint) |
+| `paper.pdf`, `paper.tex` | the 60-page manuscript (compile with `tectonic paper.tex`) |
+| `lean/` | Lean 4 formalization of the core Sections 3--5 engine (5,225 lines, 89 exported theorems, `lake build` + `leanchecker` verified; see `lean/README.md`) |
+| `STATEMENT.md` | the statements, every definition, what each statement rests on, exact Lean 4 scope, what is not claimed |
+| `CHECKS.md` | every check (25--26 Nov 2026), with the model, the kind of check, and the result |
+| `CITED.md` | every cited theorem with its exact source and status (100% published/refereed inputs) |
 | `NOVELTY.md` | the searches for earlier work |
 | `scripts/torus_geometry_check.py` | exact and numerical check of the formulas of Section 3 of the paper |
 | `scripts/latitude_check.py` | exact and numerical check of the formulas of Section 6 of the paper |
-| `scripts/hilbert_rate.py` | numerical check of the scalar rate R^(-1/3) (Remark 8.1; not used in any proof) |
-| `SHA256SUMS` | checksums of the files above |
+| `scripts/hilbert_rate.py` | numerical check of the scalar rate R^(-1/3) (Remark 9.1; not used in any proof) |
+| `SHA256SUMS` | checksums of all top-level files, scripts, and Lean source files |
 | `LICENSE` | CC BY 4.0 |
 
 ## Credit
 
-Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon. Formalized in Lean 4: no statement of this work is
-formalized; every proof is a paper proof.
+Orchestrated by Jack Ryan in collaboration with Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, and Gemini 4 Neon.
+Core Sections 3--5 geometric, fold, freezing, and Littlewood--Paley Hoelder engine machine-checked in Lean 4 (`lean/`); Sections 2,
+6, 7, and 8 are paper proofs only.
